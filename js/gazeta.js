@@ -1,5 +1,6 @@
 (function () {
   const THEME_KEY = 'gazeta.color_scheme';
+  const META_KEY = 'gazeta.meta_mode';
   const QUEUE_KEY = 'gazeta.cartas_preview';
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
@@ -8,33 +9,58 @@
     return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  /* ---- Theme Override (System / Light / Dark) ---- */
+  /* ---- Theme Override (Light default / Dark / System) ---- */
   function currentThemeChoice() {
-    try { return localStorage.getItem(THEME_KEY) || 'system'; } catch (e) { return 'system'; }
+    try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; }
   }
   function applyThemeChoice(choice) {
-    const val = choice === 'light' || choice === 'dark' ? choice : 'light dark';
+    const mode = choice === 'dark' || choice === 'system' ? choice : 'light';
     const meta = document.querySelector('meta[name="color-scheme"]');
-    if (meta) meta.setAttribute('content', val);
-    try {
-      if (choice === 'system') localStorage.removeItem(THEME_KEY);
-      else localStorage.setItem(THEME_KEY, choice);
-    } catch (e) {}
+    if (meta) meta.setAttribute('content', mode === 'system' ? 'light dark' : mode);
+    try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
     $$('[data-theme-btn]').forEach((b) => {
-      b.setAttribute('aria-pressed', b.dataset.themeBtn === choice ? 'true' : 'false');
+      b.setAttribute('aria-pressed', b.dataset.themeBtn === mode ? 'true' : 'false');
     });
   }
   function initThemeButtons() {
-    const choice = currentThemeChoice();
-    applyThemeChoice(choice);
+    applyThemeChoice(currentThemeChoice());
     $$('[data-theme-btn]').forEach((b) => {
       b.addEventListener('click', () => applyThemeChoice(b.dataset.themeBtn));
     });
   }
 
-  /* ---- Load Canonical Data ---- */
+  /* ---- Metalinguagem Switch ---- */
+  function isMetaOn() {
+    try { return localStorage.getItem(META_KEY) === 'on'; } catch (e) { return false; }
+  }
+  function applyMetaMode(on) {
+    document.body.classList.toggle('meta-on', on);
+    const btn = $('#btn-meta-toggle');
+    if (btn) {
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      btn.textContent = on ? 'Metalinguagem: ON' : 'Metalinguagem: OFF';
+    }
+    try { localStorage.setItem(META_KEY, on ? 'on' : 'off'); } catch (e) {}
+  }
+  function initMetaSwitch() {
+    applyMetaMode(isMetaOn());
+    const btn = $('#btn-meta-toggle');
+    if (btn) {
+      btn.addEventListener('click', () => applyMetaMode(!document.body.classList.contains('meta-on')));
+    }
+  }
+
+  /* ---- Load Data ---- */
+  function parseJsonl(txt) {
+    return (txt || '')
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((l) => JSON.parse(l));
+  }
+
   async function loadAllData() {
-    const [mundo, locais, npcs, artefatos, tramas, cartas, indice, eventosTxt] = await Promise.all([
+    const [mundo, locais, npcs, artefatos, tramas, cartas, indice, eventosTxt, editores, fila, recadosTxt] = await Promise.all([
       fetch('data/mundo.json').then((r) => r.json()),
       fetch('data/locais.json').then((r) => r.json()),
       fetch('data/npcs.json').then((r) => r.json()),
@@ -42,16 +68,16 @@
       fetch('data/tramas.json').then((r) => r.json()),
       fetch('data/cartas.json').then((r) => r.json()),
       fetch('data/edicoes/indice.json').then((r) => r.json()),
-      fetch('data/eventos.jsonl').then((r) => r.text())
+      fetch('data/eventos.jsonl').then((r) => r.text()),
+      fetch('data/redacao/editores.json').then((r) => r.json()).catch(() => ({})),
+      fetch('data/redacao/fila.json').then((r) => r.json()).catch(() => ({ rascunho_pendente: null, historico_revisoes: [] })),
+      fetch('data/redacao/recados.jsonl').then((r) => (r.ok ? r.text() : '')).catch(() => '')
     ]);
-    const eventos = eventosTxt
-      .split(/\r?\n/)
-      .map((l) => l.trim())
-      .filter(Boolean)
-      .map((l) => JSON.parse(l));
+    const eventos = parseJsonl(eventosTxt);
     const eventosById = {};
     eventos.forEach((e) => { eventosById[e.id] = e; });
-    return { mundo, locais, npcs, artefatos, tramas, cartas, indice, eventos, eventosById };
+    const recados = parseJsonl(recadosTxt);
+    return { mundo, locais, npcs, artefatos, tramas, cartas, indice, eventos, eventosById, editores, fila, recados };
   }
 
   function showCorsWarning(err) {
@@ -64,11 +90,16 @@
       '(' + esc(err.message) + ')</div>';
   }
 
+  function editorNome(data, id) {
+    if (id === 'novo_contratado') return 'Novo(a) Jornalista';
+    return (data.editores && data.editores[id] && data.editores[id].nome) || id;
+  }
+
   function renderEvidence(bloco, data) {
     if (!bloco) return '';
     const tags = [];
     (bloco.evento_ids || []).forEach((eid) => {
-      tags.push('<span class="ev-tag">EVT ' + esc(eid) + '</span>');
+      tags.push('<span class="ev-tag meta-inline">EVT ' + esc(eid) + '</span>');
     });
     (bloco.npc_ids || []).forEach((nid) => {
       const n = data.npcs[nid];
@@ -90,7 +121,19 @@
       .join('');
 
     return '<div class="evidence">' + tags.join('') + '</div>' +
-      (evLogs ? '<details class="ev-details"><summary>Ver lastro no livro-razão (' + (bloco.evento_ids || []).length + ')</summary>' + evLogs + '</details>' : '');
+      (evLogs ? '<details class="ev-details meta-only"><summary>Ver lastro técnico (' + (bloco.evento_ids || []).length + ' registros)</summary>' + evLogs + '</details>' : '');
+  }
+
+  function formatOrigemDiegetica(origem, data) {
+    if (origem === 'passado_inicial') return 'De longa data';
+    if (origem === 'presenciou') return 'Testemunhou';
+    if (origem === 'executou') return 'Fez pessoalmente';
+    if (origem && origem.indexOf('ouviu_de:') === 0) {
+      const src = origem.split(':')[1];
+      const nome = (data.npcs[src] || {}).nome || src;
+      return 'Ouviu de ' + nome;
+    }
+    return origem || 'Registro';
   }
 
   /* ---- Page: index.html (Edição do Dia) ---- */
@@ -107,7 +150,34 @@
       sel.addEventListener('change', () => renderEdition(Number(sel.value), data));
       await renderEdition(initialEd, data);
     }
+    renderBilhetesSidebar(data);
     initCartaForm(data);
+  }
+
+  function renderBilhetesSidebar(data) {
+    const box = $('#ed-bilhetes');
+    if (!box) return;
+    const draft = data.fila && data.fila.rascunho_pendente;
+    const draftHtml = draft
+      ? '<p><strong>Na mesa de revisão:</strong> Edição ' + String(draft.edicao_numero).padStart(3, '0') +
+        ' escrita por <a href="sobre.html#' + esc(draft.autor_id) + '">' + esc(editorNome(data, draft.autor_id)) + '</a>.</p>'
+      : '<p>Mesa livre para a próxima tiragem.</p>';
+
+    const recs = (data.recados || []).slice(-3).reverse();
+    const recsHtml = recs.length
+      ? recs.map((r) => (
+        '<div class="bilhete' + (r.tipo === 'boato_sumico' ? ' boato' : '') + '">' +
+        '<strong>' + esc(editorNome(data, r.de)) + ' → ' + esc(editorNome(data, r.para)) + ':</strong> ' +
+        esc(r.texto) +
+        '</div>'
+      )).join('')
+      : '<p>Nenhum bilhete recente na mesa.</p>';
+
+    box.innerHTML =
+      '<h2>Bilhetes da Redação</h2>' +
+      draftHtml +
+      recsHtml +
+      '<p style="margin-top:10px"><a href="sobre.html">Ver expediente completo</a></p>';
   }
 
   async function renderEdition(num, data) {
@@ -116,9 +186,21 @@
     const ed = await fetch('data/edicoes/' + meta.arquivo).then((r) => r.json());
     $('#ed-meta').textContent = 'Edição Nº ' + String(ed.numero).padStart(3, '0') + ' · ' + ed.data_ficcional + ' · ' + data.mundo.frequencia_radio;
 
+    const exp = ed.expediente;
+    let bylineHtml = '';
+    if (exp) {
+      const aEd = data.editores[exp.autor_id];
+      const rEd = data.editores[exp.revisor_id];
+      const metaTag = (aEd && aEd.meta_agente && rEd && rEd.meta_agente)
+        ? ' <span class="ev-tag meta-inline">IA autor: ' + esc(aEd.meta_agente.modelo) + ' · IA revisor: ' + esc(rEd.meta_agente.modelo) + '</span>'
+        : '';
+      bylineHtml = '<div class="byline">Redação: <strong>' + esc(editorNome(data, exp.autor_id)) + '</strong> · Revisão: <strong>' + esc(editorNome(data, exp.revisor_id)) + '</strong>' + metaTag + '</div>';
+    }
+
     const m = ed.manchete;
     $('#ed-manchete').innerHTML =
       '<h2>Manchete</h2>' +
+      bylineHtml +
       '<h3>' + esc(m.titulo) + '</h3>' +
       '<p><strong>' + esc(m.subtitulo) + '</strong></p>' +
       '<p>' + esc(m.texto) + '</p>' +
@@ -146,7 +228,7 @@
     $('#ed-cartas').innerHTML =
       '<h2>Correio da Redação</h2>' +
       (respHtml || '<p>Nenhuma carta respondida nesta edição.</p>') +
-      '<p><strong>Na fila da redação (' + pendentes.length + '):</strong> ' +
+      '<p><strong>Cartas na caixa da redação (' + pendentes.length + '):</strong> ' +
       (pendentes.map((c) => esc(c.autor) + ' ("' + esc(c.texto.slice(0, 70)) + '...")').join('; ') || 'nenhuma pendente.') +
       '</p>';
   }
@@ -163,7 +245,7 @@
       if (!qList) return;
       qList.innerHTML = arr.length
         ? arr.map((c) => '<li><strong>' + esc(c.autor) + ':</strong> ' + esc(c.texto) + '</li>').join('')
-        : '<li>Nenhuma carta simulada localmente ainda.</li>';
+        : '<li>Nenhuma carta depositada nesta sessão.</li>';
     }
     renderQueue();
 
@@ -193,13 +275,13 @@
       renderQueue();
       const cmd = 'python engine/add_carta.py --autor "' + autor.replace(/"/g, '\\"') + '" --texto "' + texto.replace(/"/g, '\\"') + '"';
       out.innerHTML =
-        'Carta preparada para o próximo turno! Para gravar no repositório:<br>' +
-        '<code>' + esc(cmd) + '</code>';
+        'Sua carta foi depositada na caixa da Rua Santo Antônio, 142 para a próxima apuração.' +
+        '<span class="meta-only"><br>Comando para gravar no repositório: <code>' + esc(cmd) + '</code></span>';
       form.reset();
     });
   }
 
-  /* ---- Page: almanaque.html ---- */
+  /* ---- Page: almanaque.html (Arquivo do Bairro) ---- */
   function initAlmanaque(data) {
     const tabs = $$('[role="tab"]');
     const panels = $$('[role="tabpanel"]');
@@ -227,47 +309,61 @@
         .filter((n) => !term || (n.nome + ' ' + n.papel + ' ' + n.memoria.map((m) => m.resumo).join(' ')).toLowerCase().includes(term))
         .map((n) => {
           const loc = data.locais[n.local_atual];
-          const inv = (n.inventario || []).map((aid) => '<a class="ev-tag" href="#' + esc(aid) + '">' + esc((data.artefatos[aid] || {}).nome || aid) + '</a>').join('') || '<span class="badge">Mãos vazias</span>';
-          const apr = (n.aprendizados || []).map((a) => '<li><strong>Ed. ' + a.edicao + ' (' + esc(a.evento_id) + '):</strong> ' + esc(a.habilidade) + '</li>').join('') || '<li>Nenhum aprendizado novo registrado ainda.</li>';
-          const mem = (n.memoria || []).map((m) => '<li><strong>Ed. ' + m.edicao + ' · ' + esc(m.origem) + ':</strong> ' + esc(m.resumo) + '</li>').join('');
+          const inv = (n.inventario || []).map((aid) => '<a class="ev-tag" href="#' + esc(aid) + '">' + esc((data.artefatos[aid] || {}).nome || aid) + '</a>').join('') || '<span class="badge">Nada nas mãos</span>';
+          const apr = (n.aprendizados || []).map((a) => (
+            '<li><strong>Ed. ' + a.edicao + ':</strong> ' + esc(a.habilidade) +
+            ' <span class="ev-tag meta-inline">' + esc(a.evento_id) + '</span></li>'
+          )).join('') || '<li>Nenhum registro recente.</li>';
+          const mem = (n.memoria || []).map((m) => (
+            '<li><strong>' + (m.edicao > 0 ? 'Ed. ' + m.edicao : 'Acervo') + ' · ' + esc(formatOrigemDiegetica(m.origem, data)) + ':</strong> ' + esc(m.resumo) +
+            ' <span class="ev-tag meta-inline">' + esc(m.evento_id) + ' · ' + esc(m.origem) + '</span></li>'
+          )).join('');
           return '<article class="card" id="' + esc(n.id) + '">' +
             '<h3>' + esc(n.nome) + ' <span class="badge ' + esc(n.status) + '">' + esc(n.status) + '</span></h3>' +
-            '<p><strong>' + esc(n.papel) + '</strong> · Humor: ' + esc(n.humor) + ' · Local: <a href="mapa.html#' + esc(n.local_atual) + '">' + esc(loc ? loc.nome : n.local_atual) + '</a></p>' +
-            '<p>Traços: ' + n.tracos.map(esc).join(', ') + '</p>' +
-            '<p><strong>Inventário:</strong> ' + inv + '</p>' +
-            '<h4>Aprendizados</h4><ul class="timeline-list">' + apr + '</ul>' +
-            '<h4>Memória cronológica</h4><ul class="timeline-list">' + mem + '</ul>' +
+            '<p><strong>' + esc(n.papel) + '</strong> · Ânimo: ' + esc(n.humor) + ' · Onde está: <a href="mapa.html#' + esc(n.local_atual) + '">' + esc(loc ? loc.nome : n.local_atual) + '</a></p>' +
+            '<p>Perfil: ' + n.tracos.map(esc).join(', ') + '</p>' +
+            '<p><strong>Carrega consigo:</strong> ' + inv + '</p>' +
+            '<h4>O que sabe fazer</h4><ul class="timeline-list">' + apr + '</ul>' +
+            '<h4>Memórias registradas</h4><ul class="timeline-list">' + mem + '</ul>' +
             '</article>';
         }).join('');
-      $('#list-npcs').innerHTML = npcsHtml || '<p>Nenhum NPC encontrado.</p>';
+      $('#list-npcs').innerHTML = npcsHtml || '<p>Ninguém encontrado.</p>';
 
       const artsHtml = Object.values(data.artefatos)
         .filter((a) => !term || (a.nome + ' ' + a.descricao).toLowerCase().includes(term))
         .map((a) => {
           const dono = a.posse_tipo === 'npc' ? ((data.npcs[a.posse_id] || {}).nome || a.posse_id) : ((data.locais[a.posse_id] || {}).nome || a.posse_id);
-          const props = (a.propriedades_descobertas || []).map((p) => '<li>' + esc(p) + '</li>').join('') || '<li>Nenhuma propriedade extra descoberta.</li>';
-          const hist = (a.historico || []).map((h) => '<li><strong>Ed. ' + h.edicao + ' (' + esc(h.evento_id) + '):</strong> ' + esc(h.de) + ' → ' + esc(h.para) + ' — ' + esc(h.nota) + '</li>').join('');
+          const props = (a.propriedades_descobertas || []).map((p) => '<li>' + esc(p) + '</li>').join('') || '<li>Sem detalhes extras ainda.</li>';
+          const hist = (a.historico || []).map((h) => {
+            const deNome = h.de.indexOf('npc:') === 0 ? ((data.npcs[h.de.split(':')[1]] || {}).nome || h.de) : h.de.replace('local:', '').replace('origem:', 'Origem: ');
+            const paraNome = h.para.indexOf('npc:') === 0 ? ((data.npcs[h.para.split(':')[1]] || {}).nome || h.para) : ((data.locais[h.para.split(':')[1]] || {}).nome || h.para);
+            return '<li><strong>' + (h.edicao > 0 ? 'Ed. ' + h.edicao : 'Acervo') + ':</strong> ' + esc(deNome) + ' → ' + esc(paraNome) + ' — ' + esc(h.nota) +
+              ' <span class="ev-tag meta-inline">' + esc(h.evento_id) + '</span></li>';
+          }).join('');
           return '<article class="card" id="' + esc(a.id) + '">' +
             '<h3>' + esc(a.nome) + ' <span class="badge">' + esc(a.estado) + '</span></h3>' +
             '<p>' + esc(a.descricao) + '</p>' +
-            '<p><strong>Posse atual:</strong> ' + esc(dono) + ' (<code>' + esc(a.posse_tipo + ':' + a.posse_id) + '</code>)</p>' +
-            '<h4>Propriedades descobertas</h4><ul class="timeline-list">' + props + '</ul>' +
-            '<h4>Cadeia de custódia</h4><ul class="timeline-list">' + hist + '</ul>' +
+            '<p><strong>Com quem está:</strong> ' + esc(dono) + ' <code class="meta-inline">' + esc(a.posse_tipo + ':' + a.posse_id) + '</code></p>' +
+            '<h4>Notas e detalhes</h4><ul class="timeline-list">' + props + '</ul>' +
+            '<h4>Por onde passou</h4><ul class="timeline-list">' + hist + '</ul>' +
             '</article>';
         }).join('');
-      $('#list-artefatos').innerHTML = artsHtml || '<p>Nenhum artefato encontrado.</p>';
+      $('#list-artefatos').innerHTML = artsHtml || '<p>Nenhum objeto encontrado.</p>';
 
       const tramasHtml = Object.values(data.tramas)
         .filter((t) => !term || (t.titulo + ' ' + t.proximo_gancho).toLowerCase().includes(term))
         .map((t) => {
-          const steps = (t.etapas_concluidas || []).map((s) => '<li><strong>Ed. ' + s.edicao + ' (' + esc(s.evento_id) + '):</strong> ' + esc(s.texto) + '</li>').join('') || '<li>Sem etapas concluídas.</li>';
+          const steps = (t.etapas_concluidas || []).map((s) => (
+            '<li><strong>Ed. ' + s.edicao + ':</strong> ' + esc(s.texto) +
+            ' <span class="ev-tag meta-inline">' + esc(s.evento_id) + '</span></li>'
+          )).join('') || '<li>Apuração recém-aberta.</li>';
           return '<article class="card" id="' + esc(t.id) + '">' +
             '<h3>' + esc(t.titulo) + ' <span class="badge ' + esc(t.status) + '">' + esc(t.status) + '</span></h3>' +
-            '<p><strong>Próximo gancho:</strong> ' + esc(t.proximo_gancho) + '</p>' +
-            '<h4>Etapas registradas</h4><ul class="timeline-list">' + steps + '</ul>' +
+            '<p><strong>Próximo passo da apuração:</strong> ' + esc(t.proximo_gancho) + '</p>' +
+            '<h4>Avanços registrados</h4><ul class="timeline-list">' + steps + '</ul>' +
             '</article>';
         }).join('');
-      $('#list-tramas').innerHTML = tramasHtml || '<p>Nenhuma trama encontrada.</p>';
+      $('#list-tramas').innerHTML = tramasHtml || '<p>Nenhum caso encontrado.</p>';
     }
 
     renderLists('');
@@ -285,10 +381,8 @@
 
   /* ---- Page: mapa.html ---- */
   function snapshotAtEdition(data, maxEd) {
-    // Reconstrói locais de NPCs e posse de artefatos até maxEd
     const npcLoc = {};
     const artPos = {};
-    // Estado inicial conhecido antes da edição 1
     const baseNpcLoc = {
       bia_gazeta: 'redacao_gazeta',
       seu_teofilo: 'oficina_teofilo',
@@ -327,7 +421,7 @@
     const sel = $('#map-ed');
     const maxEd = data.mundo.edicao_atual;
     if (sel) {
-      let opts = '<option value="0">Estado inicial (Ed. 000)</option>';
+      let opts = '<option value="0">Início da semana (antes da Ed. 001)</option>';
       for (let i = 1; i <= maxEd; i++) {
         opts += '<option value="' + i + '">Após Edição ' + String(i).padStart(3, '0') + '</option>';
       }
@@ -380,36 +474,87 @@
       const artsHere = Object.keys(snap.artPos)
         .filter((aid) => snap.artPos[aid].tipo === 'local' && snap.artPos[aid].id === selectedLoc)
         .map((aid) => '<li><a href="almanaque.html#' + esc(aid) + '">' + esc(data.artefatos[aid].nome) + '</a></li>')
-        .join('') || '<li>Nenhum artefato solto no local.</li>';
+        .join('') || '<li>Nenhum objeto guardado aqui.</li>';
       const evsHere = data.eventos
         .filter((e) => e.edicao <= edNum && e.local_id === selectedLoc)
-        .map((e) => '<li><strong>Ed. ' + e.edicao + ' (' + esc(e.id) + '):</strong> ' + esc(e.resumo) + '</li>')
-        .join('') || '<li>Nenhum evento registrado aqui até esta edição.</li>';
+        .map((e) => '<li><strong>Ed. ' + e.edicao + ':</strong> ' + esc(e.resumo) + ' <span class="ev-tag meta-inline">' + esc(e.id) + '</span></li>')
+        .join('') || '<li>Nenhum acontecimento registrado aqui até esta edição.</li>';
 
       $('#loc-detail').innerHTML =
         '<h2>' + esc(loc.nome) + '</h2>' +
         '<p><strong>' + esc(loc.endereco) + '</strong> — ' + esc(loc.descricao) + '</p>' +
-        '<p>Estado: <span class="badge">' + esc(loc.estado) + '</span></p>' +
-        '<h3>Personagens no local (Ed. ' + String(edNum).padStart(3, '0') + ')</h3><ul class="timeline-list">' + npcsHere + '</ul>' +
-        '<h3>Artefatos guardados no local</h3><ul class="timeline-list">' + artsHere + '</ul>' +
-        '<h3>Eventos ocorridos aqui</h3><ul class="timeline-list">' + evsHere + '</ul>';
+        '<p>Situação: <span class="badge">' + esc(loc.estado) + '</span></p>' +
+        '<h3>Quem está aqui (Ed. ' + String(edNum).padStart(3, '0') + ')</h3><ul class="timeline-list">' + npcsHere + '</ul>' +
+        '<h3>Objetos no local</h3><ul class="timeline-list">' + artsHere + '</ul>' +
+        '<h3>O que aconteceu aqui</h3><ul class="timeline-list">' + evsHere + '</ul>';
     }
 
     if (sel) sel.addEventListener('change', drawMap);
     drawMap();
   }
 
-  /* ---- Page: sobre.html ---- */
+  /* ---- Page: sobre.html (Expediente & Redação) ---- */
   function initSobre(data) {
+    const mesa = $('#mesa-status');
+    const draft = data.fila && data.fila.rascunho_pendente;
+    if (mesa) {
+      if (draft) {
+        mesa.innerHTML =
+          '<p><strong>Próxima tiragem na mesa:</strong> rascunho da <strong>Edição ' + String(draft.edicao_numero).padStart(3, '0') + '</strong> escrito por <strong>' +
+          esc(editorNome(data, draft.autor_id)) + '</strong>, aguardando revisão e assinatura do colega recém-contratado para ir à gráfica.</p>';
+      } else {
+        mesa.innerHTML = '<p>Mesa limpa: aguardando o próximo texto para a Edição ' + String(data.mundo.edicao_atual + 1).padStart(3, '0') + '.</p>';
+      }
+    }
+
+    const edGrid = $('#editores-grid');
+    if (edGrid) {
+      const list = Object.values(data.editores || {});
+      edGrid.innerHTML = list.map((ed) => {
+        const manias = (ed.vicios_e_manias || []).map(esc).join(' · ');
+        const boatos = (ed.boatos_sumico || []).map((b) => (
+          '<div class="bilhete boato"><strong>Boato de sumiço (Ed. ' + b.edicao + '):</strong> ' + esc(b.texto) + '</div>'
+        )).join('');
+        const metaInfo = ed.meta_agente
+          ? '<p class="meta-only"><strong>Agente IA:</strong> ' + esc(ed.meta_agente.modelo) + ' (' + esc(ed.meta_agente.plataforma) + ') · ID <code>' + esc(ed.id) + '</code></p>'
+          : '';
+        return '<article class="card" id="' + esc(ed.id) + '">' +
+          '<h3>' + esc(ed.nome) + ' <span class="badge ' + esc(ed.status) + '">' + esc(ed.status) + '</span></h3>' +
+          '<p><strong>' + esc(ed.cargo) + '</strong> · Última edição ativa: ' + String(ed.ultima_edicao_ativa || 0).padStart(3, '0') + '</p>' +
+          '<p>' + esc(ed.bio) + '</p>' +
+          '<p><strong>Estilo:</strong> ' + esc(ed.estilo) + '</p>' +
+          (manias ? '<p><strong>Manias:</strong> ' + manias + '</p>' : '') +
+          boatos +
+          metaInfo +
+          '</article>';
+      }).join('') || '<p>Nenhum editor cadastrado.</p>';
+    }
+
+    const mural = $('#recados-mural');
+    if (mural) {
+      const recs = (data.recados || []).slice().reverse();
+      mural.innerHTML = recs.length
+        ? recs.map((r) => (
+          '<div class="bilhete' + (r.tipo === 'boato_sumico' ? ' boato' : '') + '">' +
+          '<strong>' + esc(editorNome(data, r.de)) + ' → ' + esc(editorNome(data, r.para)) + '</strong> (Ed. ' + String(r.edicao_ref).padStart(3, '0') + '): ' +
+          esc(r.texto) +
+          '</div>'
+        )).join('')
+        : '<p>Sem bilhetes registrados no mural.</p>';
+    }
+
     const slot = $('#sobre-stats');
-    if (!slot) return;
-    slot.innerHTML =
-      '<div class="ev-raw"><strong>Estado vivo carregado:</strong> Edição ' + String(data.mundo.edicao_atual).padStart(3, '0') +
-      ' · ' + Object.keys(data.npcs).length + ' NPCs · ' + Object.keys(data.artefatos).length + ' artefatos · ' +
-      Object.keys(data.locais).length + ' locais · ' + data.eventos.length + ' eventos no livro-razão.</div>';
+    if (slot) {
+      slot.innerHTML =
+        '<div class="ev-raw"><strong>Estado técnico:</strong> Edição ' + String(data.mundo.edicao_atual).padStart(3, '0') +
+        ' · ' + Object.keys(data.npcs).length + ' NPCs · ' + Object.keys(data.artefatos).length + ' artefatos · ' +
+        Object.keys(data.locais).length + ' locais · ' + data.eventos.length + ' eventos · ' +
+        Object.keys(data.editores || {}).length + ' editores registrados.</div>';
+    }
   }
 
   initThemeButtons();
+  initMetaSwitch();
   const page = document.body.dataset.page;
   loadAllData()
     .then((data) => {

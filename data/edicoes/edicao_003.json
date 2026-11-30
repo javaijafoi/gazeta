@@ -1,6 +1,11 @@
 {
   "numero": 3,
   "data_ficcional": "14 de Novembro de 2026 (Madrugada Úmida)",
+  "expediente": {
+    "autor_id": "olavo_viana",
+    "revisor_id": "arquivo_fundacao",
+    "nota_revisao": "Tiragem inaugural conferida e arquivada na redação."
+  },
   "manchete": {
     "titulo": "Camarim 4 é aberto após décadas e caderno aponta para o subsolo do Saracura",
     "subtitulo": "Dona Carmela identifica a letra do desaparecido Lucas na última página do livro de 1978.",

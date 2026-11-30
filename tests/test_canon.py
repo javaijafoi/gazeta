@@ -14,6 +14,12 @@ if str(ROOT) not in sys.path:
 
 from engine.add_carta import main as add_carta_main
 from engine.ledger import commit_turn, simulate_turn
+from engine.redacao import (
+    propose_draft,
+    register_editor,
+    register_missing_rumor,
+    review_and_publish,
+)
 from engine.run_turn import build_sample_turn
 from engine.validator import load_world, validate_state
 
@@ -118,9 +124,108 @@ class GazetaCanonTests(unittest.TestCase):
 
             w4 = load_world(tmp_data)
             self.assertEqual(w4["mundo"]["edicao_atual"], 4)
-            self.assertEqual(validate_state(w4), [])
+            self.assertEqual(validate_state(w4, check_draft=False), [])
             self.assertEqual(w4["cartas"][-1]["status"], "respondida")
             self.assertEqual(w4["cartas"][-1]["respondida_na_edicao"], 4)
+
+    def test_live_queue_has_valid_draft_ed4(self) -> None:
+        draft = self.world["redacao"]["fila"]["rascunho_pendente"]
+        self.assertIsNotNone(draft)
+        self.assertEqual(draft["edicao_numero"], 4)
+        self.assertEqual(draft["autor_id"], "olavo_viana")
+        _, errs = simulate_turn(self.world, draft["proposta"])
+        self.assertEqual(errs, [])
+
+    def test_blocks_self_review(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_data = Path(tmp) / "data"
+            shutil.copytree(ROOT / "data", tmp_data)
+            ok, msg = review_and_publish(tmp_data, "olavo_viana")
+            self.assertFalse(ok)
+            self.assertIn("ERR_SELF_REVIEW", msg)
+
+    def test_second_editor_reviews_and_publishes_ed4(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_data = Path(tmp) / "data"
+            shutil.copytree(ROOT / "data", tmp_data)
+
+            ok_reg, _ = register_editor(
+                tmp_data,
+                "clarice_mendes",
+                "Clarice Mendes",
+                "Repórter Especial",
+                "Chegou do jornal do bairro vizinho com olhar literário.",
+                "Gosta de frases longas e implica com secura excessiva.",
+                ["chá de hortelã", "rabiscar títulos"],
+                "Outro Modelo",
+                "CLI",
+            )
+            self.assertTrue(ok_reg)
+
+            draft = load_world(tmp_data)["redacao"]["fila"]["rascunho_pendente"]["proposta"]
+            edited = copy.deepcopy(draft)
+            edited["edicao"]["manchete"]["subtitulo"] = "Ajustado na revisão de Clarice sem alterar os fatos de 01h15."
+
+            ok_rev, msg = review_and_publish(
+                tmp_data,
+                "clarice_mendes",
+                edited,
+                nota_revisao="Cortei a secura excessiva do Olavo no subtítulo.",
+                recado_texto="Olavo, deixei seus horários intactos, mas dei um respiro ao subtítulo.",
+            )
+            self.assertTrue(ok_rev, msg)
+
+            w4 = load_world(tmp_data)
+            self.assertEqual(w4["mundo"]["edicao_atual"], 4)
+            self.assertIsNone(w4["redacao"]["fila"]["rascunho_pendente"])
+            self.assertEqual(w4["edicoes"][4]["expediente"]["autor_id"], "olavo_viana")
+            self.assertEqual(w4["edicoes"][4]["expediente"]["revisor_id"], "clarice_mendes")
+            self.assertEqual(w4["redacao"]["recados"][-1]["tipo"], "revisao")
+            self.assertEqual(validate_state(w4), [])
+
+    def test_missing_editor_rumor_rule(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_data = Path(tmp) / "data"
+            shutil.copytree(ROOT / "data", tmp_data)
+
+            register_editor(
+                tmp_data,
+                "clarice_mendes",
+                "Clarice Mendes",
+                "Repórter",
+                "Nova contratada.",
+                "Irônica.",
+                [],
+                "Outro Modelo",
+                "CLI",
+            )
+            # Edição atual é 3 -> gap 0, não pode virar boato ainda
+            ok_early, msg_early = register_missing_rumor(tmp_data, "olavo_viana", "clarice_mendes", "Sumiu?")
+            self.assertFalse(ok_early)
+            self.assertIn("ERR_NOT_MISSING", msg_early)
+
+            # Avança 3 edições sem Clarice (só Olavo e um 3º editor)
+            register_editor(
+                tmp_data, "caio_lima", "Caio Lima", "Plantonista", "Fica de madrugada.", "Direto.", [], "M3", "CLI"
+            )
+            # Publica Ed. 4 com Clarice? Não, Olavo (autor) + Caio (revisor)
+            ok_rev, _ = review_and_publish(tmp_data, "caio_lima", nota_revisao="OK", recado_texto="Publicada.")
+            self.assertTrue(ok_rev)
+            for _ in range(2):
+                w = load_world(tmp_data)
+                p = build_sample_turn(w)
+                self.assertTrue(propose_draft(tmp_data, "olavo_viana", p, "caio_lima", "Mais uma")[0])
+                self.assertTrue(review_and_publish(tmp_data, "caio_lima", nota_revisao="OK", recado_texto="Foi.")[0])
+
+            # Agora Edição atual é 6 e Clarice ficou na 3 (gap = 3)
+            ok_rumor, msg_rumor = register_missing_rumor(
+                tmp_data, "olavo_viana", "clarice_mendes", "Dizem que foi cobrir um sebo na Liberdade e não voltou."
+            )
+            self.assertTrue(ok_rumor, msg_rumor)
+            w_end = load_world(tmp_data)
+            self.assertEqual(w_end["redacao"]["editores"]["clarice_mendes"]["status"], "sumido")
+            self.assertEqual(len(w_end["redacao"]["editores"]["clarice_mendes"]["boatos_sumico"]), 1)
+            self.assertEqual(w_end["redacao"]["recados"][-1]["tipo"], "boato_sumico")
 
 
 if __name__ == "__main__":

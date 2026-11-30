@@ -20,10 +20,15 @@ def main() -> int:
             print(f"  - [{e['code']}] {e['message']}")
         return 1
 
+    red = world.get("redacao") or {}
+    editores = red.get("editores") or {}
+    draft = (red.get("fila") or {}).get("rascunho_pendente")
+    fila_msg = f"rascunho Ed. {draft['edicao_numero']:03d} ({draft['autor_id']})" if draft else "fila livre"
     print(
         f"CÂNONE ÍNTEGRO: edição {world['mundo']['edicao_atual']}, "
         f"{len(world['npcs'])} NPCs, {len(world['artefatos'])} artefatos, "
-        f"{len(world['locais'])} locais, {len(world['eventos'])} eventos, 0 erros."
+        f"{len(world['locais'])} locais, {len(world['eventos'])} eventos, "
+        f"{len(editores)} editores, {fila_msg}, 0 erros."
     )
     return 0
 

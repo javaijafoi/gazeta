@@ -237,7 +237,7 @@ def simulate_turn(world: dict[str, Any], proposal: dict[str, Any]) -> tuple[dict
     next_world["mundo"]["edicao_atual"] = ed_num
     next_world["mundo"]["data_ficcional_atual"] = ed_obj["data_ficcional"]
 
-    errors.extend(validate_state(next_world))
+    errors.extend(validate_state(next_world, check_draft=False))
     return next_world, errors
 
 

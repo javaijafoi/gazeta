@@ -1,6 +1,11 @@
 {
   "numero": 2,
   "data_ficcional": "13 de Novembro de 2026 (Noite Clara)",
+  "expediente": {
+    "autor_id": "olavo_viana",
+    "revisor_id": "arquivo_fundacao",
+    "nota_revisao": "Tiragem inaugural conferida e arquivada na redação."
+  },
   "manchete": {
     "titulo": "Pista de leitor leva à chave do Camarim 4 e fita revela código '1978'",
     "subtitulo": "Seu Teófilo decifra pulsos na fita K7 enquanto Dra. Helena assume custódia da chave guardada no sebo.",

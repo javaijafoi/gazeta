@@ -3,21 +3,49 @@
 @font-face{font-family:'Atkinson Hyperlegible Next';font-weight:700;src:url(../fonts/atkinson-700.woff2) format('woff2');font-display:swap}
 
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --txt:'Atkinson Hyperlegible Next','Segoe UI',system-ui,-apple-system,sans-serif;
   --pix:'Press Start 2P',ui-monospace,monospace;
-  --bg:light-dark(#f2ead8,#111319);
-  --surface:light-dark(#fbf6e9,#1a1e28);
-  --surface-alt:light-dark(#e8dec6,#141720);
-  --ink:light-dark(#1a1714,#eef1f6);
-  --muted:light-dark(#554d42,#a2adc2);
-  --line:light-dark(#443b30,#38445e);
-  --accent:light-dark(#9a2c1c,#f4b942);
-  --accent-ink:light-dark(#fff,#121318);
-  --badge:light-dark(#245746,#5ce1e6);
+  --bg:#f2ead8;
+  --surface:#fbf6e9;
+  --surface-alt:#e8dec6;
+  --ink:#1a1714;
+  --muted:#554d42;
+  --line:#443b30;
+  --accent:#9a2c1c;
+  --accent-ink:#fff;
+  --badge:#245746;
 }
-:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
-:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){
+  color-scheme:dark;
+  --bg:#111319;
+  --surface:#1a1e28;
+  --surface-alt:#141720;
+  --ink:#eef1f6;
+  --muted:#a2adc2;
+  --line:#38445e;
+  --accent:#f4b942;
+  --accent-ink:#121318;
+  --badge:#5ce1e6;
+}
+@media (prefers-color-scheme:dark){
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]){
+    color-scheme:dark;
+    --bg:#111319;
+    --surface:#1a1e28;
+    --surface-alt:#141720;
+    --ink:#eef1f6;
+    --muted:#a2adc2;
+    --line:#38445e;
+    --accent:#f4b942;
+    --accent-ink:#121318;
+    --badge:#5ce1e6;
+  }
+}
+
+.meta-only,.meta-inline{display:none!important}
+body.meta-on .meta-only{display:block!important}
+body.meta-on .meta-inline{display:inline-flex!important}
 
 *{box-sizing:border-box}
 html{font-size:16px}
@@ -125,14 +153,20 @@ body{
   background:var(--accent);
   color:var(--accent-ink);
 }
+.nav-tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
 .theme-group{
   display:inline-flex;
   gap:4px;
   align-items:center;
 }
-.theme-group button{
+.theme-group button,.meta-btn{
   min-height:38px;
-  padding:4px 9px;
+  padding:4px 10px;
   font:inherit;
   font-size:.85rem;
   font-weight:700;
@@ -141,9 +175,12 @@ body{
   border:2px solid var(--line);
   cursor:pointer;
 }
-.theme-group button[aria-pressed="true"]{
+.theme-group button[aria-pressed="true"],.meta-btn[aria-checked="true"]{
   background:var(--accent);
   color:var(--accent-ink);
+}
+.meta-btn{
+  border-style:dashed;
 }
 .card{
   background:var(--surface);
@@ -160,6 +197,13 @@ body{
   margin:0 0 8px;
 }
 .card h3{margin:0 0 6px;font-size:1.15rem}
+.byline{
+  font-size:.88rem;
+  color:var(--muted);
+  border-bottom:1px dashed var(--line);
+  padding-bottom:8px;
+  margin-bottom:10px;
+}
 .paper-grid{
   display:grid;
   grid-template-columns:2fr 1fr;
@@ -198,7 +242,17 @@ body{
   border:1px solid var(--line);
   padding:8px 10px;
   margin-top:6px;
-  font-size:.86rem;
+  font-size:.88rem;
+}
+.bilhete{
+  background:var(--surface-alt);
+  border-left:4px solid var(--accent);
+  padding:8px 10px;
+  margin-top:8px;
+  font-size:.92rem;
+}
+.bilhete.boato{
+  border-left-color:#b91c1c;
 }
 .tabs-bar{
   display:flex;

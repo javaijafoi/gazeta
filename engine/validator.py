@@ -36,6 +36,19 @@ def load_world(data_dir: str | Path) -> dict[str, Any]:
         ed_path = root / "edicoes" / arq
         if ed_path.exists():
             edicoes[num] = _read_json(ed_path)
+
+    redacao_dir = root / "redacao"
+    redacao: dict[str, Any] = {}
+    if redacao_dir.exists():
+        ed_file = redacao_dir / "editores.json"
+        fila_file = redacao_dir / "fila.json"
+        rec_file = redacao_dir / "recados.jsonl"
+        if ed_file.exists():
+            redacao["editores"] = _read_json(ed_file)
+        if fila_file.exists():
+            redacao["fila"] = _read_json(fila_file)
+        redacao["recados"] = _read_jsonl(rec_file)
+
     return {
         "mundo": _read_json(root / "mundo.json"),
         "locais": _read_json(root / "locais.json"),
@@ -46,6 +59,7 @@ def load_world(data_dir: str | Path) -> dict[str, Any]:
         "eventos": _read_jsonl(root / "eventos.jsonl"),
         "indice": indice,
         "edicoes": edicoes,
+        "redacao": redacao,
     }
 
 
@@ -53,7 +67,7 @@ def _err(errors: list[dict[str, str]], code: str, message: str) -> None:
     errors.append({"code": code, "message": message})
 
 
-def validate_state(world: dict[str, Any]) -> list[dict[str, str]]:
+def validate_state(world: dict[str, Any], check_draft: bool = True) -> list[dict[str, str]]:
     errors: list[dict[str, str]] = []
     mundo = world["mundo"]
     locais = world["locais"]
@@ -288,5 +302,42 @@ def validate_state(world: dict[str, Any]) -> list[dict[str, str]]:
             for lid in bloco.get("local_ids", []):
                 if lid not in local_ids:
                     _err(errors, "REF_ED_LOCAL", f"Edição {num} ({bname}) cita local inexistente '{lid}'.")
+
+    # 8. Redação, Expediente e Fila de Revisão
+    redacao = world.get("redacao") or {}
+    editores = redacao.get("editores") or {}
+    editor_ids = set(editores.keys())
+    if editores:
+        for num, ed in sorted(edicoes.items()):
+            exp = ed.get("expediente")
+            if exp:
+                aid = exp.get("autor_id")
+                rid = exp.get("revisor_id")
+                if aid not in editor_ids:
+                    _err(errors, "RED_REF_EDITOR", f"Edição {num} expediente cita autor inexistente '{aid}'.")
+                if rid not in editor_ids:
+                    _err(errors, "RED_REF_EDITOR", f"Edição {num} expediente cita revisor inexistente '{rid}'.")
+                if aid and rid and aid == rid:
+                    _err(errors, "RED_SELF_REVIEW", f"Edição {num} tem o mesmo editor como autor e revisor ('{aid}').")
+
+        for idx, rec in enumerate(redacao.get("recados", [])):
+            de_id = rec.get("de")
+            para_id = rec.get("para")
+            if de_id not in editor_ids:
+                _err(errors, "RED_REF_EDITOR", f"Recado {idx + 1} cita remetente inexistente '{de_id}'.")
+            if para_id and para_id not in editor_ids and para_id != "novo_contratado":
+                _err(errors, "RED_REF_EDITOR", f"Recado {idx + 1} cita destinatário inexistente '{para_id}'.")
+
+        fila = redacao.get("fila") or {}
+        draft = fila.get("rascunho_pendente")
+        if draft:
+            d_autor = draft.get("autor_id")
+            if d_autor not in editor_ids:
+                _err(errors, "RED_REF_EDITOR", f"Rascunho pendente cita autor inexistente '{d_autor}'.")
+            if check_draft and draft.get("proposta"):
+                from .ledger import simulate_turn
+                _, draft_errs = simulate_turn(world, draft["proposta"])
+                for de in draft_errs:
+                    _err(errors, "RED_DRAFT_INVALID", f"Rascunho pendente inválido [{de['code']}]: {de['message']}")
 
     return errors

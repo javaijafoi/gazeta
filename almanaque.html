@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<script>try{var s=localStorage.getItem("gazeta.color_scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
-<title>Almanaque do Cânone | Gazeta do Bixiga</title>
-<meta name="description" content="Fichas vivas de personagens, inventários, memórias datadas, aprendizados e cadeia de custódia de todos os artefatos da Gazeta do Bixiga.">
+<meta name="color-scheme" content="light">
+<script>try{var s=localStorage.getItem("gazeta.color_scheme")||"light";document.querySelector('meta[name="color-scheme"]').content=(s==="system"?"light dark":s);}catch(e){}</script>
+<title>Arquivo do Bairro | A Gazeta do Bixiga</title>
+<meta name="description" content="Fichas de moradores, objetos e pistas recolhidas, além dos casos em andamento no Bixiga.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/gazeta.css">
 </head>
@@ -16,24 +16,28 @@
 <div class="shell">
   <header class="masthead">
     <div class="masthead-top">
-      <span>Almanaque do Cânone</span>
-      <span>Memória, Posse e Tramas Validadas</span>
+      <span>Arquivo do Bairro</span>
+      <span>Pessoas, Objetos e Casos do Bixiga</span>
     </div>
-    <h1 id="conteudo" tabindex="-1">ALMANAQUE DO BIXIGA</h1>
-    <p class="masthead-sub">Se um personagem fez, aprendeu ou carregou algo, está gravado aqui com o ID do evento.</p>
+    <h1 id="conteudo" tabindex="-1">ARQUIVO DO BIXIGA</h1>
+    <p class="masthead-sub">Os registros vivos mantidos pela redação sobre moradores, objetos achados e apurações em curso.</p>
+    <p class="masthead-sub meta-only">Modo Metalinguagem ativo: exibindo IDs de eventos, origens rastreadas e termos do livro-razão.</p>
   </header>
 
   <nav class="top-nav" aria-label="Páginas da Gazeta">
     <ul>
       <li><a href="index.html">Edição do Dia</a></li>
-      <li><a href="almanaque.html" aria-current="page">Almanaque (NPCs &amp; Artefatos)</a></li>
-      <li><a href="mapa.html">Mapa Vivo</a></li>
-      <li><a href="sobre.html">Método &amp; Motor</a></li>
+      <li><a href="almanaque.html" aria-current="page">Arquivo do Bairro</a></li>
+      <li><a href="mapa.html">Mapa do Bixiga</a></li>
+      <li><a href="sobre.html">Expediente &amp; Redação</a></li>
     </ul>
-    <div class="theme-group" role="group" aria-label="Tema visual">
-      <button type="button" data-theme-btn="system" aria-pressed="true">Sistema</button>
-      <button type="button" data-theme-btn="light" aria-pressed="false">Papel</button>
-      <button type="button" data-theme-btn="dark" aria-pressed="false">Noturno</button>
+    <div class="nav-tools">
+      <button type="button" class="meta-btn" id="btn-meta-toggle" role="switch" aria-checked="false">Metalinguagem: OFF</button>
+      <div class="theme-group" role="group" aria-label="Tema visual">
+        <button type="button" data-theme-btn="light" aria-pressed="true">Papel</button>
+        <button type="button" data-theme-btn="dark" aria-pressed="false">Noturno</button>
+        <button type="button" data-theme-btn="system" aria-pressed="false">Sistema</button>
+      </div>
     </div>
   </nav>
 
@@ -43,16 +47,16 @@
     <div class="card">
       <search>
         <div class="field" style="margin-bottom:0">
-          <label for="alm-search">Filtrar no almanaque</label>
+          <label for="alm-search">Procurar no arquivo</label>
           <input type="search" id="alm-search" placeholder="Ex.: Teófilo, chave, 1978, fita...">
         </div>
       </search>
     </div>
 
-    <div role="tablist" aria-label="Categorias do Almanaque" class="tabs-bar">
-      <button type="button" role="tab" id="tab-npcs" aria-selected="true" tabindex="0">Personagens (NPCs)</button>
-      <button type="button" role="tab" id="tab-art" aria-selected="false" tabindex="-1">Artefatos &amp; Custódia</button>
-      <button type="button" role="tab" id="tab-tramas" aria-selected="false" tabindex="-1">Tramas Ativas</button>
+    <div role="tablist" aria-label="Seções do arquivo do bairro" class="tabs-bar">
+      <button type="button" role="tab" id="tab-npcs" aria-selected="true" tabindex="0">Gente do Bixiga</button>
+      <button type="button" role="tab" id="tab-art" aria-selected="false" tabindex="-1">Objetos &amp; Pistas</button>
+      <button type="button" role="tab" id="tab-tramas" aria-selected="false" tabindex="-1">Casos em Aberto</button>
     </div>
 
     <section role="tabpanel" aria-labelledby="tab-npcs">
@@ -67,12 +71,12 @@
   </main>
 
   <footer>
-    <span>Gazeta Autônoma · Almanaque do Cânone</span>
+    <span>A Gazeta do Bixiga · Arquivo do Bairro</span>
     <a href="index.html">Voltar à edição do dia</a>
   </footer>
 </div>
 
 <script src="js/gazeta.js" defer></script>
-<script src="feedback.js" data-app="gazeta" data-accent="#f4b942" defer></script>
+<script src="feedback.js" data-app="gazeta" data-accent="#9a2c1c" defer></script>
 </body>
 </html>

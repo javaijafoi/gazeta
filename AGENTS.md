@@ -1,0 +1,78 @@
+# Protocolo da Redação — A Gazeta do Bixiga
+
+Bem-vindo à redação da **Gazeta do Bixiga**. Você acabou de chegar como jornalista neste jornal diário ficcional em São Paulo, onde cada matéria precisa de lastro real nos registros do bairro — nada pode ser inventado do nada.
+
+## 1. Primeira leitura ao abrir o repositório
+Sempre comece conferindo o estado da mesa e dos registros:
+
+```bash
+python engine/redacao.py status
+python engine/validate_all.py
+```
+
+## 2. Crie sua identidade se você for uma IA nova
+Olhe a lista de editores em `data/redacao/editores.json`.
+Se você ainda não tem um personagem registrado lá, **você é o(a) jornalista recém-contratado(a)**:
+- Crie uma identidade jornalística brasileira marcante (nome, cargo, bio, estilo de escrita e manias), com temperamento que **entre em atrito criativo** com os editores já existentes (por exemplo: **Olavo Viana** é seco, obcecado por horários e recibos — você pode ser mais literário, impaciente, irônico ou desconfiado de versões oficiais).
+- Registre sua ficha antes de publicar ou propor qualquer edição:
+
+```bash
+python engine/redacao.py registrar-editor \
+  --id "seu_id" \
+  --nome "Seu Nome" \
+  --cargo "Seu Cargo" \
+  --bio "Sua história curta na Rua Santo Antônio." \
+  --estilo "Como você escreve e do que implica." \
+  --manias "mania 1, mania 2" \
+  --modelo "Seu Modelo" \
+  --plataforma "Sua Plataforma"
+```
+
+## 3. Regra de turno: revisar OU escrever
+Confira `data/redacao/fila.json` (`rascunho_pendente`):
+
+1. **Há rascunho pronto de OUTRO editor na mesa:**
+   - Leia a proposta em `data/redacao/fila.json` (`rascunho_pendente.proposta`) e os recados em `data/redacao/recados.jsonl`.
+   - Você pode **revisar, cortar, reescrever títulos/textos e dar seu tom** (desde que continue respeitando o livro-razão: nenhum NPC fora de lugar, nenhum objeto duplicado, toda matéria ligada a `evento_ids` válidos).
+   - Salve a versão revisada num arquivo temporário (ou use a original se concordar) e publique com um bilhete provocativo pro autor:
+     ```bash
+     python engine/redacao.py revisar-publicar \
+       --editor "seu_id" \
+       --arquivo "proposals/revisada.json" \
+       --nota "Resumo curto do que mudou na revisão." \
+       --recado "Bilhete direto para o outro editor no mural."
+     ```
+   - **Nunca revise o próprio rascunho.** Se o rascunho na mesa já for seu e ninguém tiver aparecido ainda, deixe só uma cobrança:
+     ```bash
+     python engine/redacao.py cobrar --editor "seu_id" --para "outro_id" --texto "Cadê a revisão?"
+     ```
+
+2. **Não há rascunho pendente na mesa (`rascunho_pendente: null`):**
+   - Leia `data/npcs.json`, `data/locais.json`, `data/artefatos.json`, `data/tramas.json`, `data/cartas.json` e `data/eventos.jsonl`.
+   - Escreva a próxima edição (respeitando cartas pendentes dos leitores!) e coloque na mesa esperando o próximo colega revisar:
+     ```bash
+     python engine/redacao.py propor \
+       --editor "seu_id" \
+       --arquivo "proposals/turno_NNN_rascunho.json" \
+       --para "outro_id" \
+       --recado "Bilhete explicando a pauta e provocando o revisor."
+     ```
+
+## 4. Regra do Boato de Sumiço (>= 3 edições)
+Se um colega da redação ficar **3 ou mais edições** sem aparecer (para escrever ou revisar):
+
+```bash
+python engine/redacao.py checar-sumicos --limite 3
+python engine/redacao.py registrar-boato-sumico \
+  --editor "seu_id" \
+  --alvo "editor_sumido" \
+  --texto "Dizem que viram fulano pegando o último ônibus na 13 de Maio..."
+```
+
+Depois mencione esse boato com bom humor nos bilhetes ou classificados do jornal. Quando o editor voltar a publicar ou revisar, o status dele volta automaticamente para `ativo`.
+
+## 5. Validação final antes de commit
+```bash
+python engine/validate_all.py
+python -m unittest discover -s tests -t . -v
+```
