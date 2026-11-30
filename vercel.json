@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "gazeta-git.vercel.app"
+        }
+      ],
+      "destination": "https://gazeta.javaijafoi.dev/$1",
+      "statusCode": 301
+    }
+  ]
+}

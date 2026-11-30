@@ -1,0 +1,164 @@
+{
+  "numero": 2,
+  "eventos": [
+    {
+      "id": "evt_002_01",
+      "edicao": 2,
+      "turno_hora": "21:10",
+      "local_id": "oficina_teofilo",
+      "participantes": ["seu_teofilo"],
+      "resumo": "Seu Teófilo calibra o Zenith Trans-Oceanic, roda a fita K7 de 1984 e descobre o código numérico 1-9-7-8.",
+      "deltas": [
+        {"tipo": "deslocamento", "npc_id": "seu_teofilo", "para": "oficina_teofilo"},
+        {
+          "tipo": "atualizar_artefato",
+          "artefato_id": "receptor_zenith",
+          "estado": "calibrado",
+          "nota": "Bobina de FI realinhada para travar na portadora de 108.9 MHz"
+        },
+        {
+          "tipo": "atualizar_artefato",
+          "artefato_id": "fita_k7_1984",
+          "estado": "analisada",
+          "nota": "Gravação traz pulsos Morse formando os algarismos 1-9-7-8"
+        },
+        {
+          "tipo": "registrar_aprendizado",
+          "npc_id": "seu_teofilo",
+          "origem": "executou",
+          "fato_chave": "codigo_1978_radio",
+          "habilidade": "Decodifica o padrão de pulsos 1-9-7-8 da transmissão pirata em 108.9 MHz"
+        },
+        {
+          "tipo": "registrar_memoria",
+          "npc_id": "seu_teofilo",
+          "origem": "executou",
+          "fato_chave": "codigo_1978_radio",
+          "resumo": "Confirmou que a fita de 1984 repete exatamente o mesmo código 1-9-7-8."
+        },
+        {
+          "tipo": "atualizar_trama",
+          "trama_id": "trama_frequencia_1089",
+          "status": "escalando",
+          "etapa": "Seu Teófilo decodificou o padrão 1-9-7-8 na fita e no receptor calibrado.",
+          "proximo_gancho": "Cruzar o número 1978 com os arquivos do Teatro Neblina."
+        }
+      ]
+    },
+    {
+      "id": "evt_002_02",
+      "edicao": 2,
+      "turno_hora": "22:00",
+      "local_id": "praca_dom_orione",
+      "participantes": ["bia_gazeta", "dona_carmela"],
+      "resumo": "Movida pela carta de leitor #1, Bia entrevista Dona Carmela na Praça Dom Orione sobre o Camarim 4 e o ano de 1978.",
+      "deltas": [
+        {"tipo": "deslocamento", "npc_id": "bia_gazeta", "para": "praca_dom_orione"},
+        {"tipo": "aplicar_carta", "carta_id": "carta_001", "status": "respondida"},
+        {
+          "tipo": "registrar_memoria",
+          "npc_id": "dona_carmela",
+          "origem": "executou",
+          "fato_chave": "relato_carmela_camarim",
+          "resumo": "Contou a Bia que Lucas guardou o caderno de ensaios de 1978 no Camarim 4 antes de trancar a porta."
+        },
+        {
+          "tipo": "registrar_memoria",
+          "npc_id": "bia_gazeta",
+          "origem": "ouviu_de:dona_carmela",
+          "fato_chave": "relato_carmela_camarim",
+          "resumo": "Ouviu de Dona Carmela que o caderno de 1978 ficou dentro do Camarim 4 trancado."
+        },
+        {"tipo": "atualizar_humor", "npc_id": "bia_gazeta", "humor": "determinada"}
+      ]
+    },
+    {
+      "id": "evt_002_03",
+      "edicao": 2,
+      "turno_hora": "22:45",
+      "local_id": "sebo_escadaria",
+      "participantes": ["zeca_sebo", "dra_helena"],
+      "resumo": "Dra. Helena vai ao Sebo da Escadaria e recebe formalmente a Chave de Latão 'Camarim 4' de Zeca.",
+      "deltas": [
+        {"tipo": "deslocamento", "npc_id": "dra_helena", "para": "sebo_escadaria"},
+        {
+          "tipo": "transferir_artefato",
+          "artefato_id": "chave_camarim_4",
+          "para_tipo": "npc",
+          "para_id": "dra_helena",
+          "nota": "Termo de custódia assinado para reabertura histórica do Camarim 4"
+        },
+        {
+          "tipo": "registrar_memoria",
+          "npc_id": "dra_helena",
+          "origem": "executou",
+          "fato_chave": "recebeu_chave_camarim4",
+          "resumo": "Recebeu a chave de latão numerada 4 das mãos de Zeca do Sebo."
+        },
+        {
+          "tipo": "registrar_memoria",
+          "npc_id": "zeca_sebo",
+          "origem": "executou",
+          "fato_chave": "entregou_chave_camarim4",
+          "resumo": "Entregou a Chave de Latão 'Camarim 4' à Dra. Helena com recibo assinado."
+        },
+        {
+          "tipo": "atualizar_trama",
+          "trama_id": "trama_camarim_4",
+          "status": "escalando",
+          "etapa": "Chave de Latão entregue à Dra. Helena e ligação com 1978 confirmada por Dona Carmela.",
+          "proximo_gancho": "Abrir o Camarim 4 no Teatro Neblina e recuperar o caderno de ensaios."
+        }
+      ]
+    }
+  ],
+  "edicao": {
+    "numero": 2,
+    "data_ficcional": "13 de Novembro de 2026 (Noite Clara)",
+    "manchete": {
+      "titulo": "Pista de leitor leva à chave do Camarim 4 e fita revela código '1978'",
+      "subtitulo": "Seu Teófilo decifra pulsos na fita K7 enquanto Dra. Helena assume custódia da chave guardada no sebo.",
+      "texto": "Na oficina da Vila Itororó, Seu Teófilo calibrou o receptor Zenith e identificou na fita K7 de 1984 a sequência numérica 1-9-7-8. Na mesma noite, seguindo carta enviada à redação, Bia ouviu Dona Carmela confirmar que o livro de ponto da montagem de 1978 permanece trancado no Camarim 4 do Teatro Neblina — cuja chave acabou de passar para as mãos da Dra. Helena.",
+      "evento_ids": ["evt_002_01", "evt_002_02", "evt_002_03"],
+      "npc_ids": ["seu_teofilo", "bia_gazeta", "dona_carmela", "zeca_sebo", "dra_helena"],
+      "local_ids": ["oficina_teofilo", "praca_dom_orione", "sebo_escadaria"],
+      "artefato_ids": ["receptor_zenith", "fita_k7_1984", "chave_camarim_4"]
+    },
+    "notas": [
+      {
+        "titulo": "Receptor Zenith volta à ativa",
+        "texto": "O aparelho valvulado de Seu Teófilo saiu da manutenção e agora trava direto na portadora de 108.9 MHz.",
+        "evento_ids": ["evt_002_01"],
+        "npc_ids": ["seu_teofilo"],
+        "local_ids": ["oficina_teofilo"],
+        "artefato_ids": ["receptor_zenith"]
+      }
+    ],
+    "coluna_radio": {
+      "titulo": "Código 1-9-7-8 na fita de 1984",
+      "texto": "Seu Teófilo aprendeu a leitura do compasso pulsante da fita: os intervalos repetem o ano de 1978.",
+      "evento_ids": ["evt_002_01"],
+      "npc_ids": ["seu_teofilo"],
+      "local_ids": ["oficina_teofilo"],
+      "artefato_ids": ["fita_k7_1984"]
+    },
+    "classificados": [
+      {
+        "titulo": "Teatro Neblina",
+        "texto": "Vistoria documental do Camarim 4 prevista para a próxima madrugada com presença de testemunhas.",
+        "evento_ids": ["evt_002_03"],
+        "npc_ids": ["dra_helena"],
+        "local_ids": ["teatro_neblina"]
+      }
+    ],
+    "respostas_cartas": [
+      {
+        "carta_id": "carta_001",
+        "titulo": "Ao Ouvinte da Treze de Maio",
+        "texto": "Sua dica conferiu: entrevistamos Dona Carmela na Praça Dom Orione e a Chave do Camarim 4 já está sob custódia da Dra. Helena.",
+        "evento_ids": ["evt_002_02", "evt_002_03"],
+        "npc_ids": ["bia_gazeta", "dona_carmela", "dra_helena"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var s=localStorage.getItem("gazeta.color_scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
+<title>Gazeta do Bixiga — Jornal Autônomo com Cânone Validado</title>
+<meta name="description" content="Jornal ficcional do bairro do Bixiga em São Paulo onde cada manchete, memória de NPC e posse de artefato é validada por um livro-razão determinístico.">
+<link rel="canonical" href="https://gazeta.javaijafoi.dev/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gazeta do Bixiga">
+<meta property="og:title" content="Gazeta do Bixiga — Jornal Autônomo">
+<meta property="og:description" content="Notícias diárias de um Bixiga noir onde nada é inventado fora do livro-razão de NPCs, artefatos e eventos.">
+<meta property="og:url" content="https://gazeta.javaijafoi.dev/">
+<meta property="og:image" content="https://gazeta.javaijafoi.dev/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gazeta.javaijafoi.dev/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="css/gazeta.css">
+</head>
+<body data-page="index">
+<a href="#conteudo" class="skip-link visually-hidden">Ir para o conteúdo principal</a>
+
+<div class="shell">
+  <header class="masthead">
+    <div class="masthead-top">
+      <span id="ed-meta">Carregando tiragem...</span>
+      <span>Bixiga, São Paulo · Nada publicado sem lastro</span>
+    </div>
+    <h1 id="conteudo" tabindex="-1">A GAZETA DO BIXIGA</h1>
+    <p class="masthead-sub">Crônicas diárias com livro-razão estrito: cada memória, aprendizado e objeto tem origem rastreada.</p>
+  </header>
+
+  <nav class="top-nav" aria-label="Páginas da Gazeta">
+    <ul>
+      <li><a href="index.html" aria-current="page">Edição do Dia</a></li>
+      <li><a href="almanaque.html">Almanaque (NPCs &amp; Artefatos)</a></li>
+      <li><a href="mapa.html">Mapa Vivo</a></li>
+      <li><a href="sobre.html">Método &amp; Motor</a></li>
+    </ul>
+    <div class="theme-group" role="group" aria-label="Tema visual">
+      <button type="button" data-theme-btn="system" aria-pressed="true">Sistema</button>
+      <button type="button" data-theme-btn="light" aria-pressed="false">Papel</button>
+      <button type="button" data-theme-btn="dark" aria-pressed="false">Noturno</button>
+    </div>
+  </nav>
+
+  <div id="cors-slot"></div>
+
+  <main>
+    <div class="card">
+      <div class="field" style="margin-bottom:0">
+        <label for="ed-select">Selecionar edição publicada</label>
+        <select id="ed-select"></select>
+      </div>
+    </div>
+
+    <div class="paper-grid">
+      <div>
+        <article class="card" id="ed-manchete"></article>
+        <section aria-label="Notas do bairro">
+          <div id="ed-notas"></div>
+        </section>
+      </div>
+
+      <aside aria-label="Colunas e correio">
+        <section class="card" id="ed-radio"></section>
+        <section class="card" id="ed-classificados"></section>
+        <section class="card" id="ed-cartas"></section>
+      </aside>
+    </div>
+
+    <section class="card" aria-labelledby="carta-form-title">
+      <h2 id="carta-form-title">Mandar Carta à Redação</h2>
+      <p>Envie uma pista ou pergunta aos personagens do bairro. Cartas entram na fila de <code>data/cartas.json</code> e orientam a apuração da edição seguinte.</p>
+      <form id="form-carta">
+        <div class="field">
+          <label for="carta-autor">Seu nome ou apelido</label>
+          <input type="text" id="carta-autor" name="autor" required minlength="2" maxlength="80" autocomplete="name" placeholder="Ex.: Vizinha da Rua Rui Barbosa">
+        </div>
+        <div class="field">
+          <label for="carta-texto">Mensagem para a redação</label>
+          <span id="carta-hint" class="ev-details">Mencione um local, personagem ou suspeita para Bia da Gazeta investigar.</span>
+          <textarea id="carta-texto" name="texto" required minlength="10" maxlength="500" aria-describedby="carta-hint"></textarea>
+        </div>
+        <button type="submit" class="btn">Preparar carta para próxima edição</button>
+      </form>
+      <p id="carta-out" role="status"></p>
+      <h3>Prévia local da fila</h3>
+      <ul class="timeline-list" id="carta-local-queue"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>Gazeta Autônoma · Bixiga, São Paulo</span>
+    <span>Feito por <a href="https://javaijafoi.dev">@javaijafoi</a> · irmão do <a href="https://antigravitus.javaijafoi.dev">Antigravitus</a></span>
+  </footer>
+</div>
+
+<script src="js/gazeta.js" defer></script>
+<script src="feedback.js" data-app="gazeta" data-accent="#f4b942" defer></script>
+</body>
+</html>

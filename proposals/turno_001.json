@@ -1,0 +1,126 @@
+{
+  "numero": 1,
+  "eventos": [
+    {
+      "id": "evt_001_01",
+      "edicao": 1,
+      "turno_hora": "23:45",
+      "local_id": "bar_do_nono",
+      "participantes": ["nono_bar", "marcos_motoboy"],
+      "resumo": "Seu Nono e Marcos Relâmpago ouvem uma portadora com bipes cadenciados em 108.9 MHz no rádio do balcão.",
+      "deltas": [
+        {"tipo": "deslocamento", "npc_id": "marcos_motoboy", "para": "bar_do_nono"},
+        {
+          "tipo": "registrar_memoria",
+          "npc_id": "nono_bar",
+          "origem": "presenciou",
+          "fato_chave": "sinal_1089_noite1",
+          "resumo": "Registrou às 23h45 na caderneta três rajadas curtas em 108.9 MHz."
+        },
+        {
+          "tipo": "registrar_memoria",
+          "npc_id": "marcos_motoboy",
+          "origem": "presenciou",
+          "fato_chave": "sinal_1089_noite1",
+          "resumo": "Ouviu o mesmo sinal de 108.9 MHz no bar depois da última entrega."
+        },
+        {
+          "tipo": "atualizar_trama",
+          "trama_id": "trama_frequencia_1089",
+          "status": "escalando",
+          "etapa": "Transmissão em 108.9 MHz registrada às 23h45 no Bar do Nono.",
+          "proximo_gancho": "Seu Teófilo precisa comparar o sinal ao vivo com a fita de 1984."
+        }
+      ]
+    },
+    {
+      "id": "evt_001_02",
+      "edicao": 1,
+      "turno_hora": "00:20",
+      "local_id": "sebo_escadaria",
+      "participantes": ["zeca_sebo", "seu_teofilo"],
+      "resumo": "Zeca entrega a Fita K7 'Ensaio 108.9' para análise técnica na oficina de Seu Teófilo.",
+      "deltas": [
+        {"tipo": "deslocamento", "npc_id": "seu_teofilo", "para": "sebo_escadaria"},
+        {
+          "tipo": "transferir_artefato",
+          "artefato_id": "fita_k7_1984",
+          "para_tipo": "npc",
+          "para_id": "seu_teofilo",
+          "nota": "Emprestada por Zeca para perícia no deck da oficina"
+        },
+        {
+          "tipo": "registrar_memoria",
+          "npc_id": "seu_teofilo",
+          "origem": "executou",
+          "fato_chave": "recebeu_fita_k7",
+          "resumo": "Pegou a fita K7 'Ensaio 108.9' com Zeca no Sebo da Escadaria."
+        },
+        {
+          "tipo": "registrar_memoria",
+          "npc_id": "zeca_sebo",
+          "origem": "executou",
+          "fato_chave": "emprestou_fita_k7",
+          "resumo": "Emprestou a fita de 1984 para Seu Teófilo e anotou no talão do sebo."
+        }
+      ]
+    },
+    {
+      "id": "evt_001_03",
+      "edicao": 1,
+      "turno_hora": "00:50",
+      "local_id": "redacao_gazeta",
+      "participantes": ["bia_gazeta", "nono_bar"],
+      "resumo": "Seu Nono passa pela Redação e relata a Bia os horários exatos da portadora de 108.9 MHz.",
+      "deltas": [
+        {"tipo": "deslocamento", "npc_id": "nono_bar", "para": "redacao_gazeta"},
+        {
+          "tipo": "registrar_memoria",
+          "npc_id": "bia_gazeta",
+          "origem": "ouviu_de:nono_bar",
+          "fato_chave": "sinal_1089_noite1",
+          "resumo": "Anotou o relato de Seu Nono sobre as três rajadas às 23h45 em 108.9 MHz."
+        }
+      ]
+    }
+  ],
+  "edicao": {
+    "numero": 1,
+    "data_ficcional": "12 de Novembro de 2026 (Madrugada de Garoa)",
+    "manchete": {
+      "titulo": "Sinal pirata volta a pulsar em 108.9 MHz na madrugada da Treze de Maio",
+      "subtitulo": "Rádio do Bar do Nono capta rajadas cadenciadas enquanto fita de 1984 com a mesma frequência vai para bancada.",
+      "texto": "Às 23h45 de ontem, o velho rádio do Bar do Nono registrou três sequências curtas em 108.9 MHz, confirmadas também por Marcos Relâmpago. Na mesma noite, Zeca do Sebo confiou a Seu Teófilo uma fita K7 etiquetada exatamente com 'Ensaio 108.9'.",
+      "evento_ids": ["evt_001_01", "evt_001_02", "evt_001_03"],
+      "npc_ids": ["nono_bar", "marcos_motoboy", "zeca_sebo", "seu_teofilo", "bia_gazeta"],
+      "local_ids": ["bar_do_nono", "sebo_escadaria", "redacao_gazeta"],
+      "artefato_ids": ["fita_k7_1984"]
+    },
+    "notas": [
+      {
+        "titulo": "Lote antigo do sebo liga frequência a ex-cenógrafo",
+        "texto": "A fita magnética retirada da gaveta do Sebo da Escadaria faz parte do mesmo lote comprado em 2024.",
+        "evento_ids": ["evt_001_02"],
+        "npc_ids": ["zeca_sebo", "seu_teofilo"],
+        "local_ids": ["sebo_escadaria"],
+        "artefato_ids": ["fita_k7_1984"]
+      }
+    ],
+    "coluna_radio": {
+      "titulo": "Escuta da Madrugada — 108.9 MHz",
+      "texto": "Primeiro registro oficial de portadora às 23h45 na caderneta do balcão. Aguarda análise espectral na oficina da Vila Itororó.",
+      "evento_ids": ["evt_001_01", "evt_001_03"],
+      "npc_ids": ["nono_bar", "bia_gazeta"],
+      "local_ids": ["bar_do_nono"]
+    },
+    "classificados": [
+      {
+        "titulo": "Redação Aberta",
+        "texto": "Cartas deixadas na caixa da Rua Santo Antônio, 142 entram na próxima edição mediante checagem.",
+        "evento_ids": ["evt_001_03"],
+        "npc_ids": ["bia_gazeta"]
+      }
+    ],
+    "respostas_cartas": []
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var s=localStorage.getItem("gazeta.color_scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
+<title>Almanaque do Cânone | Gazeta do Bixiga</title>
+<meta name="description" content="Fichas vivas de personagens, inventários, memórias datadas, aprendizados e cadeia de custódia de todos os artefatos da Gazeta do Bixiga.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/gazeta.css">
+</head>
+<body data-page="almanaque">
+<a href="#conteudo" class="skip-link visually-hidden">Ir para o conteúdo principal</a>
+
+<div class="shell">
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>Almanaque do Cânone</span>
+      <span>Memória, Posse e Tramas Validadas</span>
+    </div>
+    <h1 id="conteudo" tabindex="-1">ALMANAQUE DO BIXIGA</h1>
+    <p class="masthead-sub">Se um personagem fez, aprendeu ou carregou algo, está gravado aqui com o ID do evento.</p>
+  </header>
+
+  <nav class="top-nav" aria-label="Páginas da Gazeta">
+    <ul>
+      <li><a href="index.html">Edição do Dia</a></li>
+      <li><a href="almanaque.html" aria-current="page">Almanaque (NPCs &amp; Artefatos)</a></li>
+      <li><a href="mapa.html">Mapa Vivo</a></li>
+      <li><a href="sobre.html">Método &amp; Motor</a></li>
+    </ul>
+    <div class="theme-group" role="group" aria-label="Tema visual">
+      <button type="button" data-theme-btn="system" aria-pressed="true">Sistema</button>
+      <button type="button" data-theme-btn="light" aria-pressed="false">Papel</button>
+      <button type="button" data-theme-btn="dark" aria-pressed="false">Noturno</button>
+    </div>
+  </nav>
+
+  <div id="cors-slot"></div>
+
+  <main>
+    <div class="card">
+      <search>
+        <div class="field" style="margin-bottom:0">
+          <label for="alm-search">Filtrar no almanaque</label>
+          <input type="search" id="alm-search" placeholder="Ex.: Teófilo, chave, 1978, fita...">
+        </div>
+      </search>
+    </div>
+
+    <div role="tablist" aria-label="Categorias do Almanaque" class="tabs-bar">
+      <button type="button" role="tab" id="tab-npcs" aria-selected="true" tabindex="0">Personagens (NPCs)</button>
+      <button type="button" role="tab" id="tab-art" aria-selected="false" tabindex="-1">Artefatos &amp; Custódia</button>
+      <button type="button" role="tab" id="tab-tramas" aria-selected="false" tabindex="-1">Tramas Ativas</button>
+    </div>
+
+    <section role="tabpanel" aria-labelledby="tab-npcs">
+      <div id="list-npcs" class="cols-2"></div>
+    </section>
+    <section role="tabpanel" aria-labelledby="tab-art" hidden>
+      <div id="list-artefatos" class="cols-2"></div>
+    </section>
+    <section role="tabpanel" aria-labelledby="tab-tramas" hidden>
+      <div id="list-tramas" class="cols-2"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Gazeta Autônoma · Almanaque do Cânone</span>
+    <a href="index.html">Voltar à edição do dia</a>
+  </footer>
+</div>
+
+<script src="js/gazeta.js" defer></script>
+<script src="feedback.js" data-app="gazeta" data-accent="#f4b942" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var s=localStorage.getItem("gazeta.color_scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
+<title>Mapa Vivo do Bixiga | Gazeta do Bixiga</title>
+<meta name="description" content="Mapa interativo dos 8 pontos do Bixiga com viagem no tempo por edição mostrando onde cada NPC e artefato esteve.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/gazeta.css">
+</head>
+<body data-page="mapa">
+<a href="#conteudo" class="skip-link visually-hidden">Ir para o conteúdo principal</a>
+
+<div class="shell">
+  <header class="masthead">
+    <div class="masthead-top">
+      <span>Cartografia do Livro-Razão</span>
+      <span>8 Locais Interligados</span>
+    </div>
+    <h1 id="conteudo" tabindex="-1">MAPA VIVO DO BIXIGA</h1>
+    <p class="masthead-sub">Clique num ponto do bairro e viaje pelas edições para ver deslocamentos e custódias.</p>
+  </header>
+
+  <nav class="top-nav" aria-label="Páginas da Gazeta">
+    <ul>
+      <li><a href="index.html">Edição do Dia</a></li>
+      <li><a href="almanaque.html">Almanaque (NPCs &amp; Artefatos)</a></li>
+      <li><a href="mapa.html" aria-current="page">Mapa Vivo</a></li>
+      <li><a href="sobre.html">Método &amp; Motor</a></li>
+    </ul>
+    <div class="theme-group" role="group" aria-label="Tema visual">
+      <button type="button" data-theme-btn="system" aria-pressed="true">Sistema</button>
+      <button type="button" data-theme-btn="light" aria-pressed="false">Papel</button>
+      <button type="button" data-theme-btn="dark" aria-pressed="false">Noturno</button>
+    </div>
+  </nav>
+
+  <div id="cors-slot"></div>
+
+  <main>
+    <div class="card">
+      <div class="field" style="margin-bottom:0">
+        <label for="map-ed">Reconstruir posições até a edição</label>
+        <select id="map-ed"></select>
+      </div>
+    </div>
+
+    <div class="paper-grid">
+      <div class="card">
+        <h2>Planta do Bairro</h2>
+        <svg id="bixiga-svg" class="map-svg" viewBox="0 0 580 470" role="img" aria-label="Mapa esquemático com os 8 locais do Bixiga"></svg>
+      </div>
+      <aside class="card" id="loc-detail" aria-live="polite"></aside>
+    </div>
+  </main>
+
+  <footer>
+    <span>Gazeta Autônoma · Mapa Vivo</span>
+    <a href="index.html">Voltar à edição do dia</a>
+  </footer>
+</div>
+
+<script src="js/gazeta.js" defer></script>
+<script src="feedback.js" data-app="gazeta" data-accent="#f4b942" defer></script>
+</body>
+</html>

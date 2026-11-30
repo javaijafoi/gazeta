@@ -1,0 +1,92 @@
+{
+  "numero": 3,
+  "data_ficcional": "14 de Novembro de 2026 (Madrugada Úmida)",
+  "manchete": {
+    "titulo": "Camarim 4 é aberto após décadas e caderno aponta para o subsolo do Saracura",
+    "subtitulo": "Dona Carmela identifica a letra do desaparecido Lucas na última página do livro de 1978.",
+    "texto": "Diante de Bia da Gazeta e Dona Carmela, a Dra. Helena destrancou o Camarim 4 do Teatro Neblina e recuperou o Caderno de Ensaios de 1978. Na folha final, uma anotação manuscrita menciona uma saída acústica pelo acesso da Várzea — exatamente onde Marcos Relâmpago ouviu um zumbido elétrico na madrugada de hoje.",
+    "evento_ids": [
+      "evt_003_01",
+      "evt_003_02"
+    ],
+    "npc_ids": [
+      "dra_helena",
+      "bia_gazeta",
+      "dona_carmela",
+      "marcos_motoboy",
+      "seu_teofilo"
+    ],
+    "local_ids": [
+      "teatro_neblina",
+      "oficina_teofilo",
+      "subsolo_saracura"
+    ],
+    "artefato_ids": [
+      "chave_camarim_4",
+      "caderno_ensaios_1978"
+    ]
+  },
+  "notas": [
+    {
+      "titulo": "Inventário do Camarim 4 encerrado",
+      "texto": "O Caderno de Ensaios de 1978 encontra-se agora sob tutela da Dra. Helena para catalogação.",
+      "evento_ids": [
+        "evt_003_01"
+      ],
+      "npc_ids": [
+        "dra_helena"
+      ],
+      "local_ids": [
+        "teatro_neblina"
+      ],
+      "artefato_ids": [
+        "caderno_ensaios_1978"
+      ]
+    }
+  ],
+  "coluna_radio": {
+    "titulo": "Zumbido na Várzea e 108.9 MHz",
+    "texto": "Seu Teófilo cruzou o relato de Marcos Relâmpago com a tabela de horários da portadora: a próxima apuração mira a Galeria do Saracura.",
+    "evento_ids": [
+      "evt_003_02"
+    ],
+    "npc_ids": [
+      "seu_teofilo",
+      "marcos_motoboy"
+    ],
+    "local_ids": [
+      "oficina_teofilo",
+      "subsolo_saracura"
+    ]
+  },
+  "classificados": [
+    {
+      "titulo": "Procura-se planta de 1956",
+      "texto": "Equipe de reportagem busca informações técnicas sobre a caixa estanque na Galeria do Córrego Saracura.",
+      "evento_ids": [
+        "evt_003_01",
+        "evt_003_02"
+      ],
+      "local_ids": [
+        "subsolo_saracura"
+      ],
+      "artefato_ids": [
+        "mapa_saracura"
+      ]
+    }
+  ],
+  "respostas_cartas": [
+    {
+      "carta_id": "carta_002",
+      "titulo": "À Moradora da Vila Itororó",
+      "texto": "Sua suspeita ganhou corpo: Marcos Relâmpago confirmou zumbido elétrico no acesso da Várzea e a próxima edição investigará o subsolo do Saracura.",
+      "evento_ids": [
+        "evt_003_02"
+      ],
+      "npc_ids": [
+        "marcos_motoboy",
+        "seu_teofilo"
+      ]
+    }
+  ]
+}

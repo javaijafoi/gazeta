@@ -1,0 +1,14 @@
+# Gazeta Autônoma — A Gazeta do Bixiga
+
+> Jornal ficcional diário do Bixiga (São Paulo) onde cada manchete, memória de NPC, aprendizado e posse de artefato é validado por um livro-razão determinístico em Python (zero alucinação). Irmão do Antigravitus.
+
+URL: https://gazeta.javaijafoi.dev/
+Código: https://github.com/javaijafoi/gazeta
+Autor: Peter (@javaijafoi) — https://javaijafoi.dev/
+
+## Estrutura Canônica
+- `data/mundo.json`, `locais.json`, `npcs.json`, `artefatos.json`, `tramas.json`, `cartas.json`, `eventos.jsonl`, `edicoes/indice.json`
+- `engine/validator.py`: checa integridade referencial, conservação de posse, presença/status de NPCs, origem rastreável de memórias/aprendizados e lastro editorial
+- `engine/ledger.py`: aplica propostas de turno atomicamente (só grava se 0 erros)
+- `engine/run_turn.py`: gera/aplica turnos (`--apply`, `--sample-turn`, `--llm` via GEMINI_API_KEY)
+- Frontend estático: `index.html` (Edição do Dia + Cartas), `almanaque.html` (NPCs/Artefatos/Tramas), `mapa.html` (Mapa Vivo com viagem no tempo), `sobre.html`

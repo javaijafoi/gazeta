@@ -1,0 +1,96 @@
+{
+  "numero": 2,
+  "data_ficcional": "13 de Novembro de 2026 (Noite Clara)",
+  "manchete": {
+    "titulo": "Pista de leitor leva à chave do Camarim 4 e fita revela código '1978'",
+    "subtitulo": "Seu Teófilo decifra pulsos na fita K7 enquanto Dra. Helena assume custódia da chave guardada no sebo.",
+    "texto": "Na oficina da Vila Itororó, Seu Teófilo calibrou o receptor Zenith e identificou na fita K7 de 1984 a sequência numérica 1-9-7-8. Na mesma noite, seguindo carta enviada à redação, Bia ouviu Dona Carmela confirmar que o livro de ponto da montagem de 1978 permanece trancado no Camarim 4 do Teatro Neblina — cuja chave acabou de passar para as mãos da Dra. Helena.",
+    "evento_ids": [
+      "evt_002_01",
+      "evt_002_02",
+      "evt_002_03"
+    ],
+    "npc_ids": [
+      "seu_teofilo",
+      "bia_gazeta",
+      "dona_carmela",
+      "zeca_sebo",
+      "dra_helena"
+    ],
+    "local_ids": [
+      "oficina_teofilo",
+      "praca_dom_orione",
+      "sebo_escadaria"
+    ],
+    "artefato_ids": [
+      "receptor_zenith",
+      "fita_k7_1984",
+      "chave_camarim_4"
+    ]
+  },
+  "notas": [
+    {
+      "titulo": "Receptor Zenith volta à ativa",
+      "texto": "O aparelho valvulado de Seu Teófilo saiu da manutenção e agora trava direto na portadora de 108.9 MHz.",
+      "evento_ids": [
+        "evt_002_01"
+      ],
+      "npc_ids": [
+        "seu_teofilo"
+      ],
+      "local_ids": [
+        "oficina_teofilo"
+      ],
+      "artefato_ids": [
+        "receptor_zenith"
+      ]
+    }
+  ],
+  "coluna_radio": {
+    "titulo": "Código 1-9-7-8 na fita de 1984",
+    "texto": "Seu Teófilo aprendeu a leitura do compasso pulsante da fita: os intervalos repetem o ano de 1978.",
+    "evento_ids": [
+      "evt_002_01"
+    ],
+    "npc_ids": [
+      "seu_teofilo"
+    ],
+    "local_ids": [
+      "oficina_teofilo"
+    ],
+    "artefato_ids": [
+      "fita_k7_1984"
+    ]
+  },
+  "classificados": [
+    {
+      "titulo": "Teatro Neblina",
+      "texto": "Vistoria documental do Camarim 4 prevista para a próxima madrugada com presença de testemunhas.",
+      "evento_ids": [
+        "evt_002_03"
+      ],
+      "npc_ids": [
+        "dra_helena"
+      ],
+      "local_ids": [
+        "teatro_neblina"
+      ]
+    }
+  ],
+  "respostas_cartas": [
+    {
+      "carta_id": "carta_001",
+      "titulo": "Ao Ouvinte da Treze de Maio",
+      "texto": "Sua dica conferiu: entrevistamos Dona Carmela na Praça Dom Orione e a Chave do Camarim 4 já está sob custódia da Dra. Helena.",
+      "evento_ids": [
+        "evt_002_02",
+        "evt_002_03"
+      ],
+      "npc_ids": [
+        "bia_gazeta",
+        "dona_carmela",
+        "dra_helena"
+      ]
+    }
+  ]
+}
