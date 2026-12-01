@@ -1,6 +1,7 @@
 {
   "numero": 2,
   "data_ficcional": "13 de Novembro de 2026 (Noite Clara)",
+  "data_iso_ficcional": "2026-11-13",
   "expediente": {
     "autor_id": "olavo_viana",
     "revisor_id": "arquivo_fundacao",

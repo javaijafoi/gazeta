@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -267,8 +268,33 @@ def validate_state(world: dict[str, Any], check_draft: bool = True) -> list[dict
         if carta.get("status") == "respondida" and resp_ed not in edicoes:
             _err(errors, "REF_CARTA_ED", f"Carta '{carta['id']}' diz respondida na edição {resp_ed}, que não existe.")
 
-    # 7. Edições (regra Nada Inventado)
+    # 7. Edições (regra Nada Inventado + avanço estrito de +1 dia ficcional)
+    prev_iso_date: date | None = None
+    prev_num: int | None = None
+    latest_iso_str: str | None = None
     for num, ed in sorted(edicoes.items()):
+        iso_str = ed.get("data_iso_ficcional")
+        if not iso_str:
+            _err(errors, "ED_DATE_SEQ", f"Edição {num} sem 'data_iso_ficcional' (YYYY-MM-DD).")
+        else:
+            try:
+                cur_date = date.fromisoformat(iso_str)
+            except ValueError:
+                _err(errors, "ED_DATE_SEQ", f"Edição {num} com 'data_iso_ficcional' inválida: {iso_str!r}.")
+                cur_date = None
+            if cur_date is not None:
+                if prev_iso_date is not None and prev_num is not None:
+                    expected = prev_iso_date + timedelta(days=1)
+                    if cur_date != expected:
+                        _err(
+                            errors,
+                            "ED_DATE_SEQ",
+                            f"Edição {num} usa data ficcional {cur_date.isoformat()}, mas deve ser exatamente {expected.isoformat()} (+1 dia após edição {prev_num}).",
+                        )
+                prev_iso_date = cur_date
+                prev_num = num
+                latest_iso_str = iso_str
+
         blocos: list[tuple[str, dict[str, Any]]] = []
         if ed.get("manchete"):
             blocos.append(("manchete", ed["manchete"]))
@@ -302,6 +328,13 @@ def validate_state(world: dict[str, Any], check_draft: bool = True) -> list[dict
             for lid in bloco.get("local_ids", []):
                 if lid not in local_ids:
                     _err(errors, "REF_ED_LOCAL", f"Edição {num} ({bname}) cita local inexistente '{lid}'.")
+
+    if latest_iso_str and mundo.get("data_iso_ficcional_atual") != latest_iso_str:
+        _err(
+            errors,
+            "ED_DATE_SEQ",
+            f"mundo.data_iso_ficcional_atual={mundo.get('data_iso_ficcional_atual')!r} difere da última edição ({latest_iso_str!r}).",
+        )
 
     # 8. Redação, Expediente e Fila de Revisão
     redacao = world.get("redacao") or {}

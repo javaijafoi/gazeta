@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -223,19 +224,27 @@ def simulate_turn(world: dict[str, Any], proposal: dict[str, Any]) -> tuple[dict
             "deltas": deltas
         })
 
-    # Registra edição proposta
+    # Registra edição proposta (sempre +1 dia ficcional independente da data real)
     ed_obj = copy.deepcopy(proposal["edicao"])
     ed_obj["numero"] = ed_num
+    prev_iso = next_world["mundo"].get("data_iso_ficcional_atual")
+    if prev_iso:
+        expected_iso = (date.fromisoformat(prev_iso) + timedelta(days=1)).isoformat()
+        if not ed_obj.get("data_iso_ficcional"):
+            ed_obj["data_iso_ficcional"] = expected_iso
     arq = f"edicao_{ed_num:03d}.json"
     next_world["edicoes"][ed_num] = ed_obj
     next_world["indice"]["edicoes"].append({
         "numero": ed_num,
         "data_ficcional": ed_obj["data_ficcional"],
+        "data_iso_ficcional": ed_obj.get("data_iso_ficcional"),
         "arquivo": arq,
         "manchete": ed_obj["manchete"]["titulo"]
     })
     next_world["mundo"]["edicao_atual"] = ed_num
     next_world["mundo"]["data_ficcional_atual"] = ed_obj["data_ficcional"]
+    if ed_obj.get("data_iso_ficcional"):
+        next_world["mundo"]["data_iso_ficcional_atual"] = ed_obj["data_iso_ficcional"]
 
     errors.extend(validate_state(next_world, check_draft=False))
     return next_world, errors

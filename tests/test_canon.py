@@ -227,6 +227,16 @@ class GazetaCanonTests(unittest.TestCase):
             self.assertEqual(len(w_end["redacao"]["editores"]["clarice_mendes"]["boatos_sumico"]), 1)
             self.assertEqual(w_end["redacao"]["recados"][-1]["tipo"], "boato_sumico")
 
+    def test_enforces_plus_one_fictional_day(self) -> None:
+        prop = build_sample_turn(self.world)
+        self.assertEqual(prop["edicao"]["data_iso_ficcional"], "2026-11-15")
+        # Tenta usar data real (30/11) em vez de +1 dia ficcional (15/11)
+        prop_bad = copy.deepcopy(prop)
+        prop_bad["edicao"]["data_iso_ficcional"] = "2026-11-30"
+        _, errs = simulate_turn(self.world, prop_bad)
+        codes = {e["code"] for e in errs}
+        self.assertIn("ED_DATE_SEQ", codes)
+
 
 if __name__ == "__main__":
     unittest.main()

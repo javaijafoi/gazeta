@@ -5,6 +5,7 @@ import json
 import os
 import sys
 import urllib.request
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -16,8 +17,19 @@ from engine.ledger import commit_turn, simulate_turn
 from engine.validator import load_world
 
 
+def _format_pt_date(d: date) -> str:
+    meses = [
+        "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
+    ]
+    return f"{d.day:02d} de {meses[d.month - 1]} de {d.year} (Madrugada)"
+
+
 def build_sample_turn(world: dict[str, Any]) -> dict[str, Any]:
     ed_num = int(world["mundo"]["edicao_atual"]) + 1
+    prev_iso = world["mundo"].get("data_iso_ficcional_atual", "2026-11-11")
+    next_date = date.fromisoformat(prev_iso) + timedelta(days=1)
+    next_iso = next_date.isoformat()
     npcs = world["npcs"]
     pendentes = [c for c in world["cartas"] if c.get("status") == "pendente"]
 
@@ -96,7 +108,8 @@ def build_sample_turn(world: dict[str, Any]) -> dict[str, Any]:
         ],
         "edicao": {
             "numero": ed_num,
-            "data_ficcional": f"{12 + ed_num:02d} de Novembro de 2026 (Noite Úmida)",
+            "data_ficcional": _format_pt_date(next_date),
+            "data_iso_ficcional": next_iso,
             "manchete": {
                 "titulo": f"Redação consolida dossiê do Bixiga na Edição {ed_num:03d}",
                 "subtitulo": "Seu Teófilo e Bia da Gazeta cruzam fichas e registros sem deixar ponta solta.",
@@ -143,12 +156,15 @@ def call_gemini_turn(world: dict[str, Any], feedback_errors: list[dict[str, str]
             "ou defina GEMINI_API_KEY antes de rodar com --llm."
         )
     next_ed = int(world["mundo"]["edicao_atual"]) + 1
+    next_iso = (date.fromisoformat(world["mundo"]["data_iso_ficcional_atual"]) + timedelta(days=1)).isoformat()
     prompt = {
         "instrucao": (
             "Gere o JSON da próxima edição da Gazeta do Bixiga no formato {numero, eventos, edicao}. "
-            "Use apenas IDs reais existentes de npcs, locais, artefatos e cartas. Responda apenas JSON válido."
+            "Use apenas IDs reais existentes de npcs, locais, artefatos e cartas. "
+            "Não importa o dia do mundo real: a edição é sempre +1 dia do mundo inventado (data_iso_ficcional exata). Responda apenas JSON válido."
         ),
         "proxima_edicao": next_ed,
+        "proxima_data_iso_ficcional": next_iso,
         "npcs": world["npcs"],
         "locais": world["locais"],
         "artefatos": world["artefatos"],

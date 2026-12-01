@@ -1,6 +1,7 @@
 {
   "numero": 3,
   "data_ficcional": "14 de Novembro de 2026 (Madrugada Úmida)",
+  "data_iso_ficcional": "2026-11-14",
   "expediente": {
     "autor_id": "olavo_viana",
     "revisor_id": "arquivo_fundacao",

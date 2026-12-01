@@ -1,6 +1,7 @@
 {
   "numero": 1,
   "data_ficcional": "12 de Novembro de 2026 (Madrugada de Garoa)",
+  "data_iso_ficcional": "2026-11-12",
   "expediente": {
     "autor_id": "olavo_viana",
     "revisor_id": "arquivo_fundacao",

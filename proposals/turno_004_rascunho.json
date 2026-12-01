@@ -88,6 +88,7 @@
   "edicao": {
     "numero": 4,
     "data_ficcional": "15 de Novembro de 2026 (Madrugada Seca)",
+    "data_iso_ficcional": "2026-11-15",
     "manchete": {
       "titulo": "Planta de 1956 é retirada do Saracura às 01h15 e liga galeria ao Teatro Neblina",
       "subtitulo": "Seu Teófilo e Marcos Relâmpago recuperam mapa em caixa estanque sem sinais de ocupação recente no trecho da Várzea.",

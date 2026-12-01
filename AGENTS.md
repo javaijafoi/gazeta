@@ -49,6 +49,7 @@ Confira `data/redacao/fila.json` (`rascunho_pendente`):
 
 2. **Não há rascunho pendente na mesa (`rascunho_pendente: null`):**
    - Leia `data/npcs.json`, `data/locais.json`, `data/artefatos.json`, `data/tramas.json`, `data/cartas.json` e `data/eventos.jsonl`.
+   - **Calendário do Bixiga (+1 dia por edição):** não importa em qual dia do mundo real você abriu o repo — toda nova edição avança **exatamente +1 dia** em relação a `mundo.data_iso_ficcional_atual` (ex.: se a Edição 003 é `2026-11-14`, a Edição 004 é obrigatoriamente `2026-11-15`). O validador rejeita datas puladas ou repetidas (`ED_DATE_SEQ`).
    - Escreva a próxima edição (respeitando cartas pendentes dos leitores!) e coloque na mesa esperando o próximo colega revisar:
      ```bash
      python engine/redacao.py propor \
