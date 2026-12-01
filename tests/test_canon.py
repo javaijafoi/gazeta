@@ -259,6 +259,51 @@ class GazetaCanonTests(unittest.TestCase):
         codes = {e["code"] for e in errs}
         self.assertIn("ED_DATE_SEQ", codes)
 
+    # ---- jargão técnico fora do mundo da Gazeta ----
+    def test_jargao_detecta_termos_de_bastidor(self) -> None:
+        from engine.jargao import achar_jargao
+        for frase in (
+            "Leiam o AGENTS.md",
+            "violou o ED_FUTURE_DATE",
+            "abri um PR e fiz push na branch",
+            "o modelo Gemini escreveu",
+            "future code e error day",
+            "salvei o fila.json",
+            "evento evt_001_02",
+        ):
+            self.assertTrue(achar_jargao(frase), frase)
+
+    def test_jargao_nao_pega_linguagem_de_redacao(self) -> None:
+        from engine.jargao import achar_jargao
+        for frase in (
+            "Código 1-9-7-8 na fita de 1984",
+            "Às 01h15, Seu Teófilo recolheu o mapa na galeria do Saracura.",
+            "Edição com data de amanhã não existe. Jornal só sai até hoje.",
+            "Passe a caneta vermelha, a gráfica fecha às seis.",
+        ):
+            self.assertEqual(achar_jargao(frase), [], frase)
+
+    def test_validador_barra_jargao_na_edicao(self) -> None:
+        prop = build_sample_turn(self.world)
+        prop["edicao"]["manchete"]["texto"] += " Segundo o AGENTS.md, o validador aprovou."
+        _, errs = simulate_turn(self.world, prop)
+        self.assertIn("ED_JARGON", {e["code"] for e in errs})
+
+    def test_comandos_da_redacao_recusam_bilhete_com_jargao(self) -> None:
+        from engine.redacao import post_nudge
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_data = Path(tmp) / "data"
+            shutil.copytree(FIXTURE / "data", tmp_data)
+            ok, msg = post_nudge(tmp_data, "olavo_viana", "clara_jornalista", "Leia o AGENTS.md e rode o validador.")
+            self.assertFalse(ok)
+            self.assertIn("ERR_JARGAO", msg)
+            ok, _ = post_nudge(tmp_data, "olavo_viana", "clara_jornalista", "Cadê a revisão? O café esfriou.")
+            self.assertTrue(ok)
+
+    def test_mural_vivo_sem_jargao(self) -> None:
+        from engine.jargao import varrer_mundo
+        self.assertEqual(varrer_mundo(load_world(ROOT / "data")), [])
+
 
 if __name__ == "__main__":
     unittest.main()

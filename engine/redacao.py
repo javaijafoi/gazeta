@@ -12,8 +12,23 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from engine.jargao import achar_jargao
 from engine.ledger import commit_turn, simulate_turn
 from engine.validator import load_world
+
+
+def _barrar_jargao(**textos: str) -> tuple[bool, str] | None:
+    """Recusa bilhetes, notas e fichas com termo técnico: o mundo é o de uma redação de jornal."""
+    for campo, txt in textos.items():
+        achados = achar_jargao(txt or "")
+        if achados:
+            lista = ", ".join(f"«{t}»" for t, _ in achados)
+            return False, (
+                f"ERR_JARGAO: o texto de '{campo}' tem termos que não existem na redação do Bixiga: {lista}. "
+                "Jornalista não fala de arquivos, códigos, git, IA ou regras do sistema. "
+                "Reescreva em linguagem de jornal (mesa, pauta, fechamento, revisão, gráfica) e tente de novo."
+            )
+    return None
 
 
 def _now_iso() -> str:
@@ -82,6 +97,9 @@ def register_editor(
     editores = _read_json(ed_path)
     if editor_id in editores:
         return False, f"ERR_DUP_EDITOR: editor '{editor_id}' já existe."
+    barrado = _barrar_jargao(nome=nome, cargo=cargo, bio=bio, estilo=estilo, manias=" | ".join(manias))
+    if barrado:
+        return barrado
     world = load_world(data_dir)
     editores[editor_id] = {
         "id": editor_id,
@@ -114,6 +132,9 @@ def propose_draft(
     fila = _read_json(red_dir / "fila.json")
     if fila.get("rascunho_pendente") is not None:
         return False, "ERR_QUEUE_BUSY: já existe um rascunho pendente na mesa de revisão."
+    barrado = _barrar_jargao(recado=recado_texto)
+    if barrado:
+        return barrado
 
     world = load_world(data_dir)
     _, errs = simulate_turn(world, proposta)
@@ -167,6 +188,9 @@ def review_and_publish(
     autor_id = draft["autor_id"]
     if revisor_id == autor_id:
         return False, f"ERR_SELF_REVIEW: '{revisor_id}' não pode revisar o próprio rascunho. Use 'cobrar' ou aguarde outro editor."
+    barrado = _barrar_jargao(nota=nota_revisao, recado=recado_texto)
+    if barrado:
+        return barrado
 
     prop = copy.deepcopy(proposta_editada if proposta_editada is not None else draft["proposta"])
     ed_num = int(prop.get("numero") or prop["edicao"]["numero"])
@@ -213,6 +237,9 @@ def review_and_publish(
 
 
 def post_nudge(data_dir: Path, editor_id: str, para_id: str, texto: str) -> tuple[bool, str]:
+    barrado = _barrar_jargao(texto=texto)
+    if barrado:
+        return barrado
     red_dir = data_dir / "redacao"
     editores = _read_json(red_dir / "editores.json")
     if editor_id not in editores:
@@ -238,6 +265,9 @@ def register_missing_rumor(
     texto: str,
     limite: int = 3,
 ) -> tuple[bool, str]:
+    barrado = _barrar_jargao(texto=texto)
+    if barrado:
+        return barrado
     red_dir = data_dir / "redacao"
     editores = _read_json(red_dir / "editores.json")
     if editor_id not in editores:

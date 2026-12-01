@@ -15,7 +15,8 @@
     ],
     "eventos_chave": [
       "evt_001_01",
-      "evt_002_01"
+      "evt_002_01",
+      "evt_005_01"
     ],
     "etapas_concluidas": [
       {
@@ -27,9 +28,14 @@
         "edicao": 2,
         "evento_id": "evt_002_01",
         "texto": "Seu Teófilo decodificou o padrão 1-9-7-8 na fita e no receptor calibrado."
+      },
+      {
+        "edicao": 5,
+        "evento_id": "evt_005_01",
+        "texto": "Origem física da portadora 108.9 MHz localizada no fosso do Teatro Neblina."
       }
     ],
-    "proximo_gancho": "Cruzar o número 1978 com os arquivos do Teatro Neblina."
+    "proximo_gancho": "Apurar quem trocou a bateria do transmissor nos últimos meses e o paradeiro atual de Lucas."
   },
   "trama_camarim_4": {
     "id": "trama_camarim_4",
@@ -66,7 +72,7 @@
   "trama_saracura": {
     "id": "trama_saracura",
     "titulo": "Ecos do Córrego Saracura",
-    "status": "escalando",
+    "status": "resolvida",
     "npcs_envolvidos": [
       "marcos_motoboy",
       "lucas_iluminador",
@@ -77,7 +83,8 @@
     ],
     "eventos_chave": [
       "evt_003_02",
-      "evt_004_01"
+      "evt_004_01",
+      "evt_005_01"
     ],
     "etapas_concluidas": [
       {
@@ -89,8 +96,13 @@
         "edicao": 4,
         "evento_id": "evt_004_01",
         "texto": "Planta hidráulica de 1956 recuperada às 01h15 por Seu Teófilo e Marcos Relâmpago."
+      },
+      {
+        "edicao": 5,
+        "evento_id": "evt_005_01",
+        "texto": "Saída do duto localizada no fosso do Teatro Neblina às 00h40, ligando o Saracura ao palco."
       }
     ],
-    "proximo_gancho": "Conferir o fosso do Teatro Neblina onde desemboca o duto marcado em lápis vermelho."
+    "proximo_gancho": "Identificar quem manteve a bateria do transmissor carregada até 2026."
   }
 }
