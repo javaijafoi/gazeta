@@ -1,5 +1,184 @@
 {
-  "rascunho_pendente": null,
+  "rascunho_pendente": {
+    "edicao_numero": 6,
+    "autor_id": "clara_jornalista",
+    "criado_em": "2026-12-01T20:51:25Z",
+    "proposta": {
+      "numero": 6,
+      "eventos": [
+        {
+          "id": "evt_006_01",
+          "edicao": 6,
+          "turno_hora": "00:25",
+          "local_id": "oficina_teofilo",
+          "participantes": [
+            "seu_teofilo",
+            "zeca_sebo"
+          ],
+          "resumo": "Às 00h25, Zeca do Sebo leva à oficina de Seu Teófilo um talão de 1984 achado no fundo da caixa da fita K7. A anotação a lápis diz 'acumulador 12V — L.', e Seu Teófilo conclui que bateria de 1984 não segura transmissor até 2026.",
+          "deltas": [
+            {
+              "tipo": "deslocamento",
+              "npc_id": "zeca_sebo",
+              "para": "oficina_teofilo"
+            },
+            {
+              "tipo": "deslocamento",
+              "npc_id": "seu_teofilo",
+              "para": "oficina_teofilo"
+            },
+            {
+              "tipo": "atualizar_artefato",
+              "artefato_id": "fita_k7_1984",
+              "nota": "Talão de 1984 achado no fundo da caixa traz a anotação a lápis 'acumulador 12V — L.'."
+            },
+            {
+              "tipo": "registrar_memoria",
+              "npc_id": "zeca_sebo",
+              "origem": "executou",
+              "fato_chave": "talao_acumulador_1984",
+              "resumo": "Levou à oficina às 00h25 o talão de 1984 achado no fundo da caixa da fita, com a anotação 'acumulador 12V — L.'."
+            },
+            {
+              "tipo": "registrar_memoria",
+              "npc_id": "seu_teofilo",
+              "origem": "presenciou",
+              "fato_chave": "talao_acumulador_1984",
+              "resumo": "Leu o talão de 1984 e concluiu que nenhum acumulador daquele ano ainda carregaria o transmissor em 2026."
+            },
+            {
+              "tipo": "atualizar_relacao",
+              "npc_id": "seu_teofilo",
+              "alvo_id": "zeca_sebo",
+              "relacao": "amigo de longa data; agora também sócio de apuração do talão"
+            }
+          ]
+        },
+        {
+          "id": "evt_006_02",
+          "edicao": 6,
+          "turno_hora": "01:50",
+          "local_id": "subsolo_saracura",
+          "participantes": [
+            "seu_teofilo",
+            "marcos_motoboy"
+          ],
+          "resumo": "Às 01h50, Seu Teófilo e Marcos Relâmpago voltam à Galeria do Saracura e seguem o cabo coaxial antigo. Perto da saída do duto, o cabo tem um corte limpo e recente, de alicate, e uma emenda com fita isolante nova.",
+          "deltas": [
+            {
+              "tipo": "deslocamento",
+              "npc_id": "seu_teofilo",
+              "para": "subsolo_saracura"
+            },
+            {
+              "tipo": "deslocamento",
+              "npc_id": "marcos_motoboy",
+              "para": "subsolo_saracura"
+            },
+            {
+              "tipo": "atualizar_local",
+              "local_id": "subsolo_saracura",
+              "estado": "Cabo coaxial antigo com corte e emenda recentes junto à saída do duto"
+            },
+            {
+              "tipo": "registrar_memoria",
+              "npc_id": "seu_teofilo",
+              "origem": "executou",
+              "fato_chave": "emenda_cabo_saracura",
+              "resumo": "Achou às 01h50 no cabo coaxial da galeria um corte limpo de alicate e uma emenda com fita isolante nova."
+            },
+            {
+              "tipo": "registrar_memoria",
+              "npc_id": "marcos_motoboy",
+              "origem": "presenciou",
+              "fato_chave": "emenda_cabo_saracura",
+              "resumo": "Iluminou o cabo da galeria às 01h50 e viu que a fita da emenda ainda estava limpa, sem lodo."
+            },
+            {
+              "tipo": "atualizar_trama",
+              "trama_id": "trama_frequencia_1089",
+              "status": "escalando",
+              "etapa": "Cabo coaxial da galeria tem emenda recente: o transmissor não vivia de bateria velha.",
+              "proximo_gancho": "Descobrir quem emendou o cabo da galeria e por onde a energia chegava ao fosso, além do paradeiro de Lucas."
+            }
+          ]
+        }
+      ],
+      "edicao": {
+        "numero": 6,
+        "data_ficcional": "17 de Novembro de 2026 (Madrugada de Lodo)",
+        "data_iso_ficcional": "2026-11-17",
+        "manchete": {
+          "titulo": "Bateria de 1984 não explica nada: alguém emendou o cabo da galeria há pouco tempo",
+          "subtitulo": "O talão do Sebo dizia 'acumulador 12V — L.'. A galeria do Saracura respondeu com fita isolante nova.",
+          "texto": "Seu Teófilo pegou o talão de 1984 que Zeca do Sebo achou no fundo da caixa da fita e riu sozinho: acumulador daquele tempo não segura transmissor até 2026. Às 01h50, com Marcos Relâmpago de lanterna na mão, ele voltou à Galeria do Saracura e seguiu o cabo coaxial antigo até perto da saída do duto. Lá estava um corte limpo de alicate e uma emenda com fita isolante tão nova que ainda não tinha pegado lodo. Quem emendou aquilo sabia o que fazia, e fez nos últimos meses.",
+          "evento_ids": [
+            "evt_006_01",
+            "evt_006_02"
+          ],
+          "npc_ids": [
+            "seu_teofilo",
+            "zeca_sebo",
+            "marcos_motoboy"
+          ],
+          "local_ids": [
+            "oficina_teofilo",
+            "subsolo_saracura"
+          ],
+          "artefato_ids": [
+            "fita_k7_1984"
+          ]
+        },
+        "notas": [
+          {
+            "titulo": "Zeca guarda tudo, e dessa vez compensou",
+            "texto": "O talão amassado no fundo da caixa da fita era dado como papel de embrulho. Às 00h25, na oficina, virou a primeira prova de que o 'L.' do acumulador tinha pressa em 1984.",
+            "evento_ids": [
+              "evt_006_01"
+            ],
+            "npc_ids": [
+              "zeca_sebo",
+              "seu_teofilo"
+            ],
+            "local_ids": [
+              "oficina_teofilo"
+            ],
+            "artefato_ids": [
+              "fita_k7_1984"
+            ]
+          }
+        ],
+        "coluna_radio": {
+          "titulo": "Silêncio com cheiro de fita nova",
+          "texto": "A portadora de 108.9 MHz continua calada, mas a galeria fala. A emenda do cabo é de gente viva e de mão firme. Lucas ainda é só uma inicial; quem carregou o transmissor, não.",
+          "evento_ids": [
+            "evt_006_02"
+          ],
+          "npc_ids": [
+            "seu_teofilo",
+            "marcos_motoboy"
+          ],
+          "local_ids": [
+            "subsolo_saracura"
+          ]
+        },
+        "classificados": [
+          {
+            "titulo": "Procura-se alicate de corte fino",
+            "texto": "Quem vendeu ou emprestou alicate de corte fino a alguém do Bixiga nos últimos meses? O balcão do Sebo e a oficina da Vila Itororó querem saber, com nome e data.",
+            "evento_ids": [
+              "evt_006_02"
+            ],
+            "npc_ids": [
+              "zeca_sebo",
+              "seu_teofilo"
+            ]
+          }
+        ],
+        "respostas_cartas": []
+      }
+    }
+  },
   "historico_revisoes": [
     {
       "edicao_numero": 4,
