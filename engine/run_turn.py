@@ -113,7 +113,7 @@ def build_sample_turn(world: dict[str, Any]) -> dict[str, Any]:
             "manchete": {
                 "titulo": f"Redação consolida dossiê do Bixiga na Edição {ed_num:03d}",
                 "subtitulo": "Seu Teófilo e Bia da Gazeta cruzam fichas e registros sem deixar ponta solta.",
-                "texto": "Na mesa de fechamento da Redação, Seu Teófilo revisou as notas técnicas ao lado de Bia da Gazeta, garantindo que cada memória e objeto citado tenha lastro no livro-razão do bairro.",
+                "texto": "Na mesa de fechamento da Redação, Seu Teófilo revisou as notas técnicas ao lado de Bia da Gazeta, garantindo que cada fato e cada objeto citado tenha testemunha ou registro no caderno do bairro.",
                 "evento_ids": [eid1],
                 "npc_ids": ["bia_gazeta", "seu_teofilo"],
                 "local_ids": ["redacao_gazeta"],

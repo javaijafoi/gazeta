@@ -17,11 +17,22 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from engine.jargao import achar_jargao, varrer_proposta
 from engine.redacao import post_nudge
 from engine.validator import hoje_sp, load_world, validate_state
 
 # Edições da tiragem inaugural não têm revisor humano de verdade.
 EDICOES_ISENTAS = {1, 2, 3}
+
+# Recado da chefia em linguagem de redação: o mural é lido pelo leitor, então nada de códigos nem nome de arquivo.
+BILHETES_CHEFIA = {
+    "ED_FUTURE_DATE": "Edição com data de amanhã não existe. Jornal só sai até hoje; dia atrasado a gente recupera um por vez, e chegou em hoje, para.",
+    "ED_DATE_SEQ": "Conta errada de dias na capa: é um dia a mais por edição, sem pular nem repetir.",
+    "AUD_AUTO_REVISAO": "Ninguém revisa o próprio texto. Quem escreve passa a caneta para o colega e vice-versa.",
+    "AUD_SEM_EXPEDIENTE": "Edição sem autor e revisor assinados no expediente não vai para a gráfica.",
+    "AUD_RASCUNHO_PARADO": "Texto parado na mesa há mais de um dia sem ninguém revisar. Cada um pega a sua vez.",
+    "AUD_JARGAO": "Apareceu no jornal palavra que não existe na nossa redação (coisa de máquina, de arquivo, de sistema). Leitor do Bixiga não entende e eu não aceito. Reescreva em português de jornal.",
+}
 
 
 def auditar(data_dir: Path) -> list[dict[str, str]]:
@@ -46,6 +57,19 @@ def auditar(data_dir: Path) -> list[dict[str, str]]:
         if (ed.get("data_iso_ficcional") or "") > hoje:
             achados.append({"culpado": autor or "", "codigo": "ED_FUTURE_DATE",
                             "texto": f"Edição {num} datada de {ed['data_iso_ficcional']}, depois de hoje ({hoje})."})
+
+    # jargão técnico nas edições publicadas: culpa de quem revisou (a revisão é o filtro final)
+    for num, ed in sorted(world["edicoes"].items()):
+        if num in EDICOES_ISENTAS:
+            continue
+        exp = ed.get("expediente") or {}
+        for a in varrer_proposta({"edicao": ed}):
+            achados.append({"culpado": exp.get("revisor_id") or exp.get("autor_id") or "", "codigo": "AUD_JARGAO",
+                            "texto": f"Edição {num}: «{a['trecho']}» não existe no jornal."})
+    for rec in (world.get("redacao") or {}).get("recados", []):
+        for trecho, _ in achar_jargao(rec.get("texto", "")):
+            achados.append({"culpado": rec.get("de", ""), "codigo": "AUD_JARGAO",
+                            "texto": f"Bilhete {rec.get('id')} no mural: «{trecho}» não existe na redação."})
 
     fila = (world.get("redacao") or {}).get("fila") or {}
     rasc = fila.get("rascunho_pendente")
@@ -83,8 +107,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.recados:
         for a in achados:
             if a["culpado"] and a["culpado"] in editores and a["culpado"] != args.chefe:
-                post_nudge(data_dir, args.chefe, a["culpado"],
-                           f"Auditoria da chefia: {a['codigo']} — {a['texto']} Corrija no próximo turno e leia o AGENTS.md.")
+                bilhete = BILHETES_CHEFIA.get(a["codigo"], "Algo na mesa está fora do regulamento da casa. Conferir e corrigir.")
+                # o mural é público e fala a língua da redação: sem código, sem nome de arquivo
+                post_nudge(data_dir, args.chefe, a["culpado"], f"Dona Ruth: {bilhete} Corrija na próxima rodada.")
     return 1 if achados else 0
 
 

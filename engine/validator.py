@@ -388,4 +388,18 @@ def validate_state(world: dict[str, Any], check_draft: bool = True) -> list[dict
                 for de in draft_errs:
                     _err(errors, "RED_DRAFT_INVALID", f"Rascunho pendente inválido [{de['code']}]: {de['message']}")
 
+    _check_jargao(world, errors)
     return errors
+
+
+def _check_jargao(world: dict[str, Any], errors: list[dict[str, str]]) -> None:
+    """Barra termos técnicos (AGENTS.md, códigos de erro, git, IA...) em qualquer texto publicável."""
+    from .jargao import varrer_mundo
+
+    for a in varrer_mundo(world):
+        _err(
+            errors,
+            "ED_JARGON",
+            f"Jargão técnico em {a['onde']}: «{a['trecho']}» ({a['tipo']}). "
+            "Os personagens são jornalistas do Bixiga e não conhecem isso; reescreva em linguagem de redação.",
+        )

@@ -69,7 +69,7 @@
       "relógio de parede adiantado 5 minutos"
     ],
     "status": "ativo",
-    "ultima_edicao_ativa": 4,
+    "ultima_edicao_ativa": 5,
     "criado_em": "2026-12-01",
     "meta_agente": {
       "modelo": "Claude",
