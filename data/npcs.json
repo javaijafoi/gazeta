@@ -67,7 +67,7 @@
       "ouvido absoluto para ruído de rede",
       "desconfiado de sinais digitais"
     ],
-    "local_atual": "subsolo_saracura",
+    "local_atual": "teatro_neblina",
     "humor": "concentrado",
     "status": "ativo",
     "inventario": [
@@ -119,6 +119,13 @@
         "origem": "executou",
         "fato_chave": "planta_saracura_duto",
         "resumo": "Recolheu a planta de 1956 às 01h15 e identificou a ligação do duto com o Teatro Neblina."
+      },
+      {
+        "edicao": 5,
+        "evento_id": "evt_005_01",
+        "origem": "executou",
+        "fato_chave": "oscilador_fosso_1089",
+        "resumo": "Desligou às 00h40 no fosso do teatro um transmissor artesanal sintonizado em 108.9 MHz com solda de prata."
       }
     ],
     "relacoes": {
@@ -135,7 +142,7 @@
       "discreto",
       "memória boa para horários"
     ],
-    "local_atual": "redacao_gazeta",
+    "local_atual": "bar_do_nono",
     "humor": "atento",
     "status": "ativo",
     "inventario": [
@@ -163,6 +170,13 @@
         "origem": "presenciou",
         "fato_chave": "conferencia_horarios_ed4",
         "resumo": "Conferiu as anotações da caderneta do balcão com Bia na Redação."
+      },
+      {
+        "edicao": 5,
+        "evento_id": "evt_005_02",
+        "origem": "presenciou",
+        "fato_chave": "silencio_1089_ed5",
+        "resumo": "Anotou na caderneta do balcão às 01h35 que a portadora em 108.9 MHz saiu do ar."
       }
     ],
     "relacoes": {
@@ -249,6 +263,13 @@
         "origem": "presenciou",
         "fato_chave": "caderno_1978_aberto",
         "resumo": "Reconheceu a caligrafia de Lucas da Mesa de Luz na anotação final do caderno."
+      },
+      {
+        "edicao": 5,
+        "evento_id": "evt_005_01",
+        "origem": "presenciou",
+        "fato_chave": "oscilador_fosso_1089",
+        "resumo": "Reconheceu o nicho do fosso onde Lucas da Mesa de Luz guardava sobressalentes nos anos 80."
       }
     ],
     "relacoes": {
@@ -279,6 +300,13 @@
         "origem": "executou",
         "fato_chave": "indice_camarim_4",
         "habilidade": "Cataloga o arquivo cênico-acústico de 1978 do Teatro Neblina"
+      },
+      {
+        "edicao": 5,
+        "evento_id": "evt_005_01",
+        "origem": "executou",
+        "fato_chave": "fosso_teatro_duto_1956",
+        "habilidade": "Localizou a passagem técnica oculta entre o fosso do Teatro Neblina e a Galeria do Saracura"
       }
     ],
     "memoria": [
@@ -302,6 +330,13 @@
         "origem": "executou",
         "fato_chave": "caderno_1978_aberto",
         "resumo": "Abriu o Camarim 4 e encontrou o Caderno de Ensaios de 1978 citando o acesso da Várzea."
+      },
+      {
+        "edicao": 5,
+        "evento_id": "evt_005_01",
+        "origem": "presenciou",
+        "fato_chave": "oscilador_fosso_1089",
+        "resumo": "Catalogou o transmissor artesanal atrás da grade do fosso junto à saída do duto."
       }
     ],
     "relacoes": {
@@ -318,7 +353,7 @@
       "conhece todos os becos",
       "presta atenção em barulho de motor"
     ],
-    "local_atual": "subsolo_saracura",
+    "local_atual": "bar_do_nono",
     "humor": "pragmático",
     "status": "ativo",
     "inventario": [],
@@ -359,6 +394,13 @@
         "origem": "presenciou",
         "fato_chave": "planta_saracura_duto",
         "resumo": "Iluminou a caixa estanque no Saracura enquanto Seu Teófilo retirava o mapa dobrado."
+      },
+      {
+        "edicao": 5,
+        "evento_id": "evt_005_02",
+        "origem": "presenciou",
+        "fato_chave": "silencio_1089_ed5",
+        "resumo": "Conferiu no Bar do Nono que só restou chiado limpo em 108.9 MHz após sair do Saracura."
       }
     ],
     "relacoes": {

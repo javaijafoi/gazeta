@@ -24,6 +24,13 @@
       "data_iso_ficcional": "2026-11-15",
       "arquivo": "edicao_004.json",
       "manchete": "Planta de 1956 sai da caixa estanque do Saracura e aponta duto até o Teatro Neblina"
+    },
+    {
+      "numero": 5,
+      "data_ficcional": "16 de Novembro de 2026 (Madrugada de Vento)",
+      "data_iso_ficcional": "2026-11-16",
+      "arquivo": "edicao_005.json",
+      "manchete": "Fosso do Teatro Neblina guardava o transmissor de 108.9 MHz; às 00h40 a chave foi virada"
     }
   ]
 }

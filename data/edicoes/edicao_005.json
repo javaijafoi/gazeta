@@ -1,0 +1,80 @@
+{
+  "numero": 5,
+  "data_ficcional": "16 de Novembro de 2026 (Madrugada de Vento)",
+  "data_iso_ficcional": "2026-11-16",
+  "manchete": {
+    "titulo": "Fosso do Teatro Neblina guardava o transmissor de 108.9 MHz; às 00h40 a chave foi virada",
+    "subtitulo": "A Planta de 1956 mandou Seu Teófilo, Dra. Helena e Dona Carmela ao fim do duto. O Bixiga ouviu o silêncio logo depois.",
+    "texto": "Às 00h40 desta madrugada, cruzando a Planta Hidráulica de 1956 com o fosso do Teatro Neblina, Seu Teófilo desligou um oscilador artesanal sintonizado em 108.9 MHz, exatamente na saída do duto vindo da Galeria do Saracura. Dona Carmela reconheceu o esconderijo usado nos anos 80 por Lucas da Mesa de Luz; às 01h35, no Bar do Nono, o rádio registrou apenas chiado limpo na frequência.",
+    "evento_ids": [
+      "evt_005_01",
+      "evt_005_02"
+    ],
+    "npc_ids": [
+      "seu_teofilo",
+      "dra_helena",
+      "dona_carmela",
+      "nono_bar",
+      "marcos_motoboy"
+    ],
+    "local_ids": [
+      "teatro_neblina",
+      "bar_do_nono",
+      "subsolo_saracura"
+    ],
+    "artefato_ids": [
+      "mapa_saracura"
+    ]
+  },
+  "notas": [
+    {
+      "titulo": "Duto de 1956 confere com o lápis vermelho",
+      "texto": "A inspeção de Dra. Helena no fosso do palco fechou o traçado da galeria de 1956 sem especulação fora do que estava anotado em lápis vermelho.",
+      "evento_ids": [
+        "evt_005_01"
+      ],
+      "npc_ids": [
+        "dra_helena"
+      ],
+      "local_ids": [
+        "teatro_neblina"
+      ],
+      "artefato_ids": [
+        "mapa_saracura"
+      ]
+    }
+  ],
+  "coluna_radio": {
+    "titulo": "Chiado limpo, 01h35: o Bixiga ouve o silêncio",
+    "texto": "Caderneta do Bar do Nono e escuta de Marcos Relâmpago atestam queda imediata da portadora após a chave ser virada no fosso.",
+    "evento_ids": [
+      "evt_005_02"
+    ],
+    "npc_ids": [
+      "nono_bar",
+      "marcos_motoboy"
+    ],
+    "local_ids": [
+      "bar_do_nono"
+    ]
+  },
+  "classificados": [
+    {
+      "titulo": "Procura-se quem carregou a bateria",
+      "texto": "Quem trocou a bateria do transmissor no Teatro Neblina antes de 2026? Testemunhas têm nome e horário na mesa de apuração.",
+      "evento_ids": [
+        "evt_005_01"
+      ],
+      "npc_ids": [
+        "dona_carmela",
+        "seu_teofilo"
+      ]
+    }
+  ],
+  "respostas_cartas": [],
+  "expediente": {
+    "autor_id": "olavo_viana",
+    "revisor_id": "clara_jornalista",
+    "nota_revisao": "Reescrevi manchete, subtítulo e títulos menores; texto e eventos mantidos."
+  }
+}
