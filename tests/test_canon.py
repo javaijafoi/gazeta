@@ -233,6 +233,15 @@ class GazetaCanonTests(unittest.TestCase):
             self.assertEqual(len(w_end["redacao"]["editores"]["clarice_mendes"]["boatos_sumico"]), 1)
             self.assertEqual(w_end["redacao"]["recados"][-1]["tipo"], "boato_sumico")
 
+    def test_rejects_future_fictional_date(self) -> None:
+        from datetime import timedelta
+        from engine.validator import hoje_sp
+        prop = build_sample_turn(self.world)
+        prop["edicao"]["data_iso_ficcional"] = (hoje_sp() + timedelta(days=1)).isoformat()
+        _, errs = simulate_turn(self.world, prop)
+        codes = {e["code"] for e in errs}
+        self.assertIn("ED_FUTURE_DATE", codes)
+
     def test_enforces_plus_one_fictional_day(self) -> None:
         prop = build_sample_turn(self.world)
         self.assertEqual(prop["edicao"]["data_iso_ficcional"], "2026-11-15")

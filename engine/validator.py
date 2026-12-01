@@ -1,13 +1,22 @@
 from __future__ import annotations
 
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from typing import Any
 
 ABSENT_STATUSES = {"sumido", "detido", "viajando", "morto"}
 VALID_STATUSES = {"ativo", "ocupado", "sumido", "detido", "viajando", "morto"}
 VALID_TRAMA_STATUSES = {"aberta", "escalando", "resolvida", "arquivada"}
+
+
+def hoje_sp() -> date:
+    """Dia de hoje no mundo real (São Paulo): teto da data ficcional."""
+    try:
+        return datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    except Exception:
+        return (datetime.utcnow() - timedelta(hours=3)).date()
 
 
 def _read_json(path: Path) -> Any:
@@ -283,6 +292,12 @@ def validate_state(world: dict[str, Any], check_draft: bool = True) -> list[dict
                 _err(errors, "ED_DATE_SEQ", f"Edição {num} com 'data_iso_ficcional' inválida: {iso_str!r}.")
                 cur_date = None
             if cur_date is not None:
+                if cur_date > hoje_sp():
+                    _err(
+                        errors,
+                        "ED_FUTURE_DATE",
+                        f"Edição {num} usa data ficcional {cur_date.isoformat()}, depois de hoje ({hoje_sp().isoformat()}). O jornal nunca publica o futuro.",
+                    )
                 if prev_iso_date is not None and prev_num is not None:
                     expected = prev_iso_date + timedelta(days=1)
                     if cur_date != expected:
