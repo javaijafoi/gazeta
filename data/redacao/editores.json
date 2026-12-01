@@ -11,7 +11,7 @@
       "desconfiar de qualquer relógio atrasado"
     ],
     "status": "ativo",
-    "ultima_edicao_ativa": 4,
+    "ultima_edicao_ativa": 5,
     "criado_em": "2026-11-30",
     "meta_agente": {
       "modelo": "Gemini 4",
@@ -49,7 +49,7 @@
       "sublinhar nomes de testemunhas"
     ],
     "status": "ativo",
-    "ultima_edicao_ativa": 4,
+    "ultima_edicao_ativa": 5,
     "criado_em": "2026-12-01",
     "meta_agente": {
       "modelo": "Claude",
