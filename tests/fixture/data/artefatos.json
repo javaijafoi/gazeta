@@ -1,0 +1,179 @@
+{
+  "gravador_olimpia": {
+    "id": "gravador_olimpia",
+    "nome": "Gravador Microcassete Olímpia",
+    "descricao": "Gravador de bolso prateado usado por Bia em entrevistas de rua.",
+    "estado": "funcional",
+    "posse_tipo": "npc",
+    "posse_id": "bia_gazeta",
+    "propriedades_descobertas": [
+      "Registra voz limpa mesmo perto do tráfego da 23 de Maio"
+    ],
+    "historico": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "de": "origem:acervo",
+        "para": "npc:bia_gazeta",
+        "nota": "Equipamento padrão da editoria"
+      }
+    ]
+  },
+  "receptor_zenith": {
+    "id": "receptor_zenith",
+    "nome": "Receptor Valvulado Zenith Trans-Oceanic",
+    "descricao": "Rádio multibanda modificado por Seu Teófilo com medidor analógico de sinal.",
+    "estado": "calibrado",
+    "posse_tipo": "npc",
+    "posse_id": "seu_teofilo",
+    "propriedades_descobertas": [
+      "Capta harmônicos fracos em torno de 108.9 MHz",
+      "Bobina de FI realinhada para travar na portadora de 108.9 MHz"
+    ],
+    "historico": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "de": "origem:oficina",
+        "para": "npc:seu_teofilo",
+        "nota": "Ferramenta da bancada de Seu Teófilo"
+      }
+    ]
+  },
+  "caderneta_balcao": {
+    "id": "caderneta_balcao",
+    "nome": "Caderneta de Capa Preta do Balcão",
+    "descricao": "Caderneta onde Seu Nono anota horários exatos e recados deixados por fregueses.",
+    "estado": "intacto",
+    "posse_tipo": "npc",
+    "posse_id": "nono_bar",
+    "propriedades_descobertas": [],
+    "historico": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "de": "origem:bar",
+        "para": "npc:nono_bar",
+        "nota": "Mantida atrás da caixa registradora"
+      }
+    ]
+  },
+  "fita_k7_1984": {
+    "id": "fita_k7_1984",
+    "nome": "Fita K7 Etiquetada 'Ensaio 108.9'",
+    "descricao": "Fita magnética TDK de 60 minutos encontrada dentro de uma caixa de roteiros no sebo.",
+    "estado": "analisada",
+    "posse_tipo": "npc",
+    "posse_id": "seu_teofilo",
+    "propriedades_descobertas": [
+      "Etiqueta escrita em caneta azul com frequência 108.9",
+      "Gravação traz pulsos Morse formando os algarismos 1-9-7-8"
+    ],
+    "historico": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "de": "origem:lote_1984",
+        "para": "npc:zeca_sebo",
+        "nota": "Catalogada no balcão do sebo"
+      },
+      {
+        "edicao": 1,
+        "evento_id": "evt_001_02",
+        "de": "npc:zeca_sebo",
+        "para": "npc:seu_teofilo",
+        "nota": "Emprestada por Zeca para perícia no deck da oficina"
+      }
+    ]
+  },
+  "chave_camarim_4": {
+    "id": "chave_camarim_4",
+    "nome": "Chave de Latão 'Camarim 4'",
+    "descricao": "Chave pesada com plaqueta oval numerada 4, coberta de zinabre.",
+    "estado": "intacto",
+    "posse_tipo": "npc",
+    "posse_id": "dra_helena",
+    "propriedades_descobertas": [
+      "Gravada com as iniciais T.N. no verso"
+    ],
+    "historico": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "de": "origem:lote_1984",
+        "para": "npc:zeca_sebo",
+        "nota": "Guardada na gaveta de ferragens do sebo"
+      },
+      {
+        "edicao": 2,
+        "evento_id": "evt_002_03",
+        "de": "npc:zeca_sebo",
+        "para": "npc:dra_helena",
+        "nota": "Termo de custódia assinado para reabertura histórica do Camarim 4"
+      }
+    ]
+  },
+  "medalhao_cantareira": {
+    "id": "medalhao_cantareira",
+    "nome": "Medalhão de Bronze da Cantareira",
+    "descricao": "Lembrança de estreia de 1978 guardada por Dona Carmela.",
+    "estado": "intacto",
+    "posse_tipo": "npc",
+    "posse_id": "dona_carmela",
+    "propriedades_descobertas": [],
+    "historico": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "de": "origem:pessoal",
+        "para": "npc:dona_carmela",
+        "nota": "Posse antiga de Dona Carmela"
+      }
+    ]
+  },
+  "caderno_ensaios_1978": {
+    "id": "caderno_ensaios_1978",
+    "nome": "Caderno de Ensaios de 1978",
+    "descricao": "Livro de ponto com marcações de palco e anotações de frequência sonora.",
+    "estado": "recuperado",
+    "posse_tipo": "npc",
+    "posse_id": "dra_helena",
+    "propriedades_descobertas": [
+      "Última página traz a frase: 'Saída acústica pelo acesso da Várzea — L.'"
+    ],
+    "historico": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "de": "origem:camarim_4",
+        "para": "local:teatro_neblina",
+        "nota": "Guardado dentro do Camarim 4 trancado"
+      },
+      {
+        "edicao": 3,
+        "evento_id": "evt_003_01",
+        "de": "local:teatro_neblina",
+        "para": "npc:dra_helena",
+        "nota": "Retirado do Camarim 4 após abertura documentada"
+      }
+    ]
+  },
+  "mapa_saracura": {
+    "id": "mapa_saracura",
+    "nome": "Planta Hidráulica do Córrego Saracura (1956)",
+    "descricao": "Mapa dobrado em tela encerada indicando galerias de ventilação sob o Bixiga.",
+    "estado": "desbotado",
+    "posse_tipo": "local",
+    "posse_id": "subsolo_saracura",
+    "propriedades_descobertas": [],
+    "historico": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "de": "origem:subsolo",
+        "para": "local:subsolo_saracura",
+        "nota": "Preso dentro de caixa estanque na galeria"
+      }
+    ]
+  }
+}

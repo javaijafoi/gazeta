@@ -1,0 +1,114 @@
+{
+  "redacao_gazeta": {
+    "id": "redacao_gazeta",
+    "nome": "Redação da Gazeta",
+    "endereco": "Rua Santo Antônio, 142 — Sobrado",
+    "descricao": "Sala apertada com mimeógrafo restaurado, arquivos de papel e antena improvisada na janela.",
+    "estado": "Operando em fechamento noturno",
+    "x": 160,
+    "y": 110,
+    "conexoes": [
+      "sebo_escadaria",
+      "teatro_neblina",
+      "bar_do_nono"
+    ]
+  },
+  "bar_do_nono": {
+    "id": "bar_do_nono",
+    "nome": "Bar do Nono",
+    "endereco": "Rua Treze de Maio, 510",
+    "descricao": "Balcão de fórmica, rádio valvulado na prateleira e ponto de encontro dos notívagos.",
+    "estado": "Aberto até 00h",
+    "x": 360,
+    "y": 100,
+    "conexoes": [
+      "redacao_gazeta",
+      "sebo_escadaria",
+      "paroquia_achiropita"
+    ]
+  },
+  "sebo_escadaria": {
+    "id": "sebo_escadaria",
+    "nome": "Sebo da Escadaria",
+    "endereco": "Escadaria do Bixiga, patamar 2",
+    "descricao": "Pilhas de vinis, programas de teatro antigos e gavetas de objetos sem dono.",
+    "estado": "Aberto com estoque recém-doado",
+    "x": 260,
+    "y": 210,
+    "conexoes": [
+      "redacao_gazeta",
+      "bar_do_nono",
+      "teatro_neblina",
+      "praca_dom_orione",
+      "oficina_teofilo"
+    ]
+  },
+  "teatro_neblina": {
+    "id": "teatro_neblina",
+    "nome": "Teatro Neblina",
+    "endereco": "Rua Rui Barbosa, 288",
+    "descricao": "Antiga casa de espetáculos em restauro; o Camarim 4 segue trancado desde os anos 80.",
+    "estado": "Camarim 4 aberto e inventariado",
+    "x": 110,
+    "y": 300,
+    "conexoes": [
+      "redacao_gazeta",
+      "sebo_escadaria",
+      "praca_dom_orione"
+    ]
+  },
+  "oficina_teofilo": {
+    "id": "oficina_teofilo",
+    "nome": "Oficina do Seu Teófilo",
+    "endereco": "Vila Itororó, Galpão B",
+    "descricao": "Bancada cheia de válvulas, solda, osciloscópio antigo e bobinas de cobre.",
+    "estado": "Luz acesa na madrugada",
+    "x": 450,
+    "y": 250,
+    "conexoes": [
+      "sebo_escadaria",
+      "paroquia_achiropita",
+      "subsolo_saracura"
+    ]
+  },
+  "praca_dom_orione": {
+    "id": "praca_dom_orione",
+    "nome": "Praça Dom Orione",
+    "endereco": "Rua Treze de Maio, s/n",
+    "descricao": "Coração das feiras de antiguidades e conversas de banco de praça.",
+    "estado": "Calma sob garoa",
+    "x": 240,
+    "y": 360,
+    "conexoes": [
+      "sebo_escadaria",
+      "teatro_neblina",
+      "subsolo_saracura"
+    ]
+  },
+  "paroquia_achiropita": {
+    "id": "paroquia_achiropita",
+    "nome": "Adro da Achiropita",
+    "endereco": "Rua Treze de Maio, 478",
+    "descricao": "Escadaria de pedra onde entregadores e moradores cruzam rotas tarde da noite.",
+    "estado": "Movimento baixo",
+    "x": 480,
+    "y": 130,
+    "conexoes": [
+      "bar_do_nono",
+      "oficina_teofilo"
+    ]
+  },
+  "subsolo_saracura": {
+    "id": "subsolo_saracura",
+    "nome": "Galeria do Córrego Saracura",
+    "endereco": "Acesso da Várzea, bueiro técnico",
+    "descricao": "Galeria subterrânea úmida onde corre o velho córrego canalizado do Bixiga.",
+    "estado": "Acesso restrito e úmido",
+    "x": 360,
+    "y": 410,
+    "conexoes": [
+      "praca_dom_orione",
+      "oficina_teofilo"
+    ]
+  }
+}

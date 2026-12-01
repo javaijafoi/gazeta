@@ -9,6 +9,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Mundo congelado (Ed. 3 + rascunho da Ed. 4): os testes não dependem do estado vivo de data/
+FIXTURE = Path(__file__).resolve().parent / "fixture"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -26,13 +28,17 @@ from engine.validator import load_world, validate_state
 
 class GazetaCanonTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.world = load_world(ROOT / "data")
+        self.world = load_world(FIXTURE / "data")
 
     def test_live_world_is_valid(self) -> None:
         errors = validate_state(self.world)
         self.assertEqual(errors, [], f"Erros inesperados no cânone vivo: {errors}")
         self.assertEqual(self.world["mundo"]["edicao_atual"], 3)
         self.assertEqual(len(self.world["eventos"]), 8)
+
+    def test_live_data_is_valid(self) -> None:
+        live = load_world(ROOT / "data")
+        self.assertEqual(validate_state(live), [])
 
     def test_rejects_duplicate_artifact_in_inventories(self) -> None:
         w = copy.deepcopy(self.world)
@@ -105,7 +111,7 @@ class GazetaCanonTests(unittest.TestCase):
     def test_atomic_commit_and_sample_turn_ed4(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_data = Path(tmp) / "data"
-            shutil.copytree(ROOT / "data", tmp_data)
+            shutil.copytree(FIXTURE / "data", tmp_data)
 
             # 1. Falha atômica não muda edição no disco
             bad_prop = build_sample_turn(load_world(tmp_data))
@@ -139,7 +145,7 @@ class GazetaCanonTests(unittest.TestCase):
     def test_blocks_self_review(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_data = Path(tmp) / "data"
-            shutil.copytree(ROOT / "data", tmp_data)
+            shutil.copytree(FIXTURE / "data", tmp_data)
             ok, msg = review_and_publish(tmp_data, "olavo_viana")
             self.assertFalse(ok)
             self.assertIn("ERR_SELF_REVIEW", msg)
@@ -147,7 +153,7 @@ class GazetaCanonTests(unittest.TestCase):
     def test_second_editor_reviews_and_publishes_ed4(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_data = Path(tmp) / "data"
-            shutil.copytree(ROOT / "data", tmp_data)
+            shutil.copytree(FIXTURE / "data", tmp_data)
 
             ok_reg, _ = register_editor(
                 tmp_data,
@@ -186,7 +192,7 @@ class GazetaCanonTests(unittest.TestCase):
     def test_missing_editor_rumor_rule(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_data = Path(tmp) / "data"
-            shutil.copytree(ROOT / "data", tmp_data)
+            shutil.copytree(FIXTURE / "data", tmp_data)
 
             register_editor(
                 tmp_data,

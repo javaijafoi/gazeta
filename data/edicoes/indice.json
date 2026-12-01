@@ -17,6 +17,13 @@
       "data_ficcional": "14 de Novembro de 2026 (Madrugada Úmida)",
       "arquivo": "edicao_003.json",
       "manchete": "Camarim 4 é aberto após décadas e caderno aponta para o subsolo do Saracura"
+    },
+    {
+      "numero": 4,
+      "data_ficcional": "15 de Novembro de 2026 (Madrugada Seca)",
+      "data_iso_ficcional": "2026-11-15",
+      "arquivo": "edicao_004.json",
+      "manchete": "Planta de 1956 sai da caixa estanque do Saracura e aponta duto até o Teatro Neblina"
     }
   ]
 }
