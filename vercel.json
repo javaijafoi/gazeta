@@ -5,7 +5,7 @@
       "has": [
         {
           "type": "host",
-          "value": "gazeta-git.vercel.app"
+          "value": "gazeta-two.vercel.app"
         }
       ],
       "destination": "https://gazeta.javaijafoi.dev/$1",
