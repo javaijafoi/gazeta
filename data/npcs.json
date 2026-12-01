@@ -8,7 +8,7 @@
       "cética",
       "anota tudo em código curto"
     ],
-    "local_atual": "teatro_neblina",
+    "local_atual": "redacao_gazeta",
     "humor": "determinada",
     "status": "ativo",
     "inventario": [
@@ -43,6 +43,13 @@
         "origem": "presenciou",
         "fato_chave": "caderno_1978_aberto",
         "resumo": "Registrou em gravador a abertura do Camarim 4 e fotografou a nota sobre a Várzea."
+      },
+      {
+        "edicao": 4,
+        "evento_id": "evt_004_02",
+        "origem": "executou",
+        "fato_chave": "conferencia_horarios_ed4",
+        "resumo": "Chegou à Redação às 02h05 e fechou a tabela de horários com Seu Nono."
       }
     ],
     "relacoes": {
@@ -60,12 +67,13 @@
       "ouvido absoluto para ruído de rede",
       "desconfiado de sinais digitais"
     ],
-    "local_atual": "oficina_teofilo",
+    "local_atual": "subsolo_saracura",
     "humor": "concentrado",
     "status": "ativo",
     "inventario": [
       "receptor_zenith",
-      "fita_k7_1984"
+      "fita_k7_1984",
+      "mapa_saracura"
     ],
     "aprendizados": [
       {
@@ -104,6 +112,13 @@
         "origem": "ouviu_de:marcos_motoboy",
         "fato_chave": "ruido_galeria_saracura",
         "resumo": "Ouviu de Marcos o relato do zumbido na Várzea e relacionou com o pico de 108.9 MHz."
+      },
+      {
+        "edicao": 4,
+        "evento_id": "evt_004_01",
+        "origem": "executou",
+        "fato_chave": "planta_saracura_duto",
+        "resumo": "Recolheu a planta de 1956 às 01h15 e identificou a ligação do duto com o Teatro Neblina."
       }
     ],
     "relacoes": {
@@ -141,6 +156,13 @@
         "origem": "presenciou",
         "fato_chave": "sinal_1089_noite1",
         "resumo": "Registrou às 23h45 na caderneta três rajadas curtas em 108.9 MHz."
+      },
+      {
+        "edicao": 4,
+        "evento_id": "evt_004_02",
+        "origem": "presenciou",
+        "fato_chave": "conferencia_horarios_ed4",
+        "resumo": "Conferiu as anotações da caderneta do balcão com Bia na Redação."
       }
     ],
     "relacoes": {
@@ -296,11 +318,19 @@
       "conhece todos os becos",
       "presta atenção em barulho de motor"
     ],
-    "local_atual": "oficina_teofilo",
+    "local_atual": "subsolo_saracura",
     "humor": "pragmático",
     "status": "ativo",
     "inventario": [],
-    "aprendizados": [],
+    "aprendizados": [
+      {
+        "edicao": 4,
+        "evento_id": "evt_004_01",
+        "origem": "executou",
+        "fato_chave": "rota_subterranea_varzea",
+        "habilidade": "Conhece o caminho seco do acesso da Várzea até a galeria sob o Teatro Neblina"
+      }
+    ],
     "memoria": [
       {
         "edicao": 0,
@@ -322,6 +352,13 @@
         "origem": "executou",
         "fato_chave": "ruido_galeria_saracura",
         "resumo": "Relatou a Seu Teófilo zumbido elétrico contínuo vindo da grade do acesso da Várzea."
+      },
+      {
+        "edicao": 4,
+        "evento_id": "evt_004_01",
+        "origem": "presenciou",
+        "fato_chave": "planta_saracura_duto",
+        "resumo": "Iluminou a caixa estanque no Saracura enquanto Seu Teófilo retirava o mapa dobrado."
       }
     ],
     "relacoes": {

@@ -1,0 +1,90 @@
+{
+  "trama_frequencia_1089": {
+    "id": "trama_frequencia_1089",
+    "titulo": "A Portadora Fantasma em 108.9 MHz",
+    "status": "escalando",
+    "npcs_envolvidos": [
+      "nono_bar",
+      "seu_teofilo",
+      "bia_gazeta",
+      "zeca_sebo"
+    ],
+    "artefatos_chave": [
+      "receptor_zenith",
+      "fita_k7_1984"
+    ],
+    "eventos_chave": [
+      "evt_001_01",
+      "evt_002_01"
+    ],
+    "etapas_concluidas": [
+      {
+        "edicao": 1,
+        "evento_id": "evt_001_01",
+        "texto": "Transmissão em 108.9 MHz registrada às 23h45 no Bar do Nono."
+      },
+      {
+        "edicao": 2,
+        "evento_id": "evt_002_01",
+        "texto": "Seu Teófilo decodificou o padrão 1-9-7-8 na fita e no receptor calibrado."
+      }
+    ],
+    "proximo_gancho": "Cruzar o número 1978 com os arquivos do Teatro Neblina."
+  },
+  "trama_camarim_4": {
+    "id": "trama_camarim_4",
+    "titulo": "O Camarim Lacrado do Teatro Neblina",
+    "status": "resolvida",
+    "npcs_envolvidos": [
+      "dra_helena",
+      "zeca_sebo",
+      "dona_carmela",
+      "bia_gazeta"
+    ],
+    "artefatos_chave": [
+      "chave_camarim_4",
+      "caderno_ensaios_1978"
+    ],
+    "eventos_chave": [
+      "evt_002_03",
+      "evt_003_01"
+    ],
+    "etapas_concluidas": [
+      {
+        "edicao": 2,
+        "evento_id": "evt_002_03",
+        "texto": "Chave de Latão entregue à Dra. Helena e ligação com 1978 confirmada por Dona Carmela."
+      },
+      {
+        "edicao": 3,
+        "evento_id": "evt_003_01",
+        "texto": "Camarim 4 aberto com a chave original; Caderno de 1978 recuperado e catalogado."
+      }
+    ],
+    "proximo_gancho": "A pista do caderno aponta para a galeria do Córrego Saracura."
+  },
+  "trama_saracura": {
+    "id": "trama_saracura",
+    "titulo": "Ecos do Córrego Saracura",
+    "status": "escalando",
+    "npcs_envolvidos": [
+      "marcos_motoboy",
+      "lucas_iluminador",
+      "seu_teofilo"
+    ],
+    "artefatos_chave": [
+      "mapa_saracura"
+    ],
+    "eventos_chave": [
+      "evt_003_02"
+    ],
+    "etapas_concluidas": [
+      {
+        "edicao": 3,
+        "evento_id": "evt_003_02",
+        "texto": "Zumbido elétrico confirmado junto ao acesso da Várzea na mesma janela da portadora."
+      }
+    ],
+    "proximo_gancho": "Inspecionar a Galeria do Córrego Saracura e recuperar a planta hidráulica de 1956."
+  }
+}

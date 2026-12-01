@@ -162,10 +162,12 @@
     "id": "mapa_saracura",
     "nome": "Planta Hidráulica do Córrego Saracura (1956)",
     "descricao": "Mapa dobrado em tela encerada indicando galerias de ventilação sob o Bixiga.",
-    "estado": "desbotado",
-    "posse_tipo": "local",
-    "posse_id": "subsolo_saracura",
-    "propriedades_descobertas": [],
+    "estado": "recuperado",
+    "posse_tipo": "npc",
+    "posse_id": "seu_teofilo",
+    "propriedades_descobertas": [
+      "Anotação à margem em lápis vermelho mostra duto de ventilação ligando a galeria ao fosso do Teatro Neblina."
+    ],
     "historico": [
       {
         "edicao": 0,
@@ -173,6 +175,13 @@
         "de": "origem:subsolo",
         "para": "local:subsolo_saracura",
         "nota": "Preso dentro de caixa estanque na galeria"
+      },
+      {
+        "edicao": 4,
+        "evento_id": "evt_004_01",
+        "de": "local:subsolo_saracura",
+        "para": "npc:seu_teofilo",
+        "nota": "Retirado da caixa estanque na Galeria do Saracura às 01h15"
       }
     ]
   }

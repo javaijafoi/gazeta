@@ -1,0 +1,82 @@
+{
+  "numero": 1,
+  "data_ficcional": "12 de Novembro de 2026 (Madrugada de Garoa)",
+  "data_iso_ficcional": "2026-11-12",
+  "expediente": {
+    "autor_id": "olavo_viana",
+    "revisor_id": "arquivo_fundacao",
+    "nota_revisao": "Tiragem inaugural conferida e arquivada na redação."
+  },
+  "manchete": {
+    "titulo": "Sinal pirata volta a pulsar em 108.9 MHz na madrugada da Treze de Maio",
+    "subtitulo": "Rádio do Bar do Nono capta rajadas cadenciadas enquanto fita de 1984 com a mesma frequência vai para bancada.",
+    "texto": "Às 23h45 de ontem, o velho rádio do Bar do Nono registrou três sequências curtas em 108.9 MHz, confirmadas também por Marcos Relâmpago. Na mesma noite, Zeca do Sebo confiou a Seu Teófilo uma fita K7 etiquetada exatamente com 'Ensaio 108.9'.",
+    "evento_ids": [
+      "evt_001_01",
+      "evt_001_02",
+      "evt_001_03"
+    ],
+    "npc_ids": [
+      "nono_bar",
+      "marcos_motoboy",
+      "zeca_sebo",
+      "seu_teofilo",
+      "bia_gazeta"
+    ],
+    "local_ids": [
+      "bar_do_nono",
+      "sebo_escadaria",
+      "redacao_gazeta"
+    ],
+    "artefato_ids": [
+      "fita_k7_1984"
+    ]
+  },
+  "notas": [
+    {
+      "titulo": "Lote antigo do sebo liga frequência a ex-cenógrafo",
+      "texto": "A fita magnética retirada da gaveta do Sebo da Escadaria faz parte do mesmo lote comprado em 2024.",
+      "evento_ids": [
+        "evt_001_02"
+      ],
+      "npc_ids": [
+        "zeca_sebo",
+        "seu_teofilo"
+      ],
+      "local_ids": [
+        "sebo_escadaria"
+      ],
+      "artefato_ids": [
+        "fita_k7_1984"
+      ]
+    }
+  ],
+  "coluna_radio": {
+    "titulo": "Escuta da Madrugada — 108.9 MHz",
+    "texto": "Primeiro registro oficial de portadora às 23h45 na caderneta do balcão. Aguarda análise espectral na oficina da Vila Itororó.",
+    "evento_ids": [
+      "evt_001_01",
+      "evt_001_03"
+    ],
+    "npc_ids": [
+      "nono_bar",
+      "bia_gazeta"
+    ],
+    "local_ids": [
+      "bar_do_nono"
+    ]
+  },
+  "classificados": [
+    {
+      "titulo": "Redação Aberta",
+      "texto": "Cartas deixadas na caixa da Rua Santo Antônio, 142 entram na próxima edição mediante checagem.",
+      "evento_ids": [
+        "evt_001_03"
+      ],
+      "npc_ids": [
+        "bia_gazeta"
+      ]
+    }
+  ],
+  "respostas_cartas": []
+}

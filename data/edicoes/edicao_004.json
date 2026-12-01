@@ -1,0 +1,71 @@
+{
+  "numero": 4,
+  "data_ficcional": "15 de Novembro de 2026 (Madrugada Seca)",
+  "data_iso_ficcional": "2026-11-15",
+  "manchete": {
+    "titulo": "Planta de 1956 sai da caixa estanque do Saracura e aponta duto até o Teatro Neblina",
+    "subtitulo": "Seu Teófilo e Marcos Relâmpago recolhem o mapa às 01h15; lápis vermelho liga a galeria ao fosso do teatro.",
+    "texto": "Às 01h15 da madrugada, munidos de lanterna e sem alarde, Seu Teófilo e Marcos Relâmpago desceram pelo acesso técnico da Várzea até a Galeria do Córrego Saracura. Dentro da caixa estanque estava a Planta Hidráulica de 1956, com uma marcação em lápis vermelho ligando o duto de ventilação direto ao fosso do Teatro Neblina.",
+    "evento_ids": [
+      "evt_004_01"
+    ],
+    "npc_ids": [
+      "seu_teofilo",
+      "marcos_motoboy"
+    ],
+    "local_ids": [
+      "subsolo_saracura",
+      "teatro_neblina"
+    ],
+    "artefato_ids": [
+      "mapa_saracura"
+    ]
+  },
+  "notas": [
+    {
+      "titulo": "Fechamento às 02h05 na Santo Antônio",
+      "texto": "Bia da Gazeta deixou o Teatro Neblina e conferiu com Seu Nono os registros horários da caderneta do balcão antes da composição final.",
+      "evento_ids": [
+        "evt_004_02"
+      ],
+      "npc_ids": [
+        "bia_gazeta",
+        "nono_bar"
+      ],
+      "local_ids": [
+        "redacao_gazeta"
+      ]
+    }
+  ],
+  "coluna_radio": {
+    "titulo": "Cabo antigo no duto da Várzea",
+    "texto": "Nenhum equipamento ligado no trecho visitado às 01h15, apenas restos de cabo coaxial antigo rumo ao Teatro Neblina.",
+    "evento_ids": [
+      "evt_004_01"
+    ],
+    "npc_ids": [
+      "seu_teofilo"
+    ],
+    "local_ids": [
+      "subsolo_saracura"
+    ]
+  },
+  "classificados": [
+    {
+      "titulo": "Expediente da Casa",
+      "texto": "Vaga de revisão preenchida nesta semana: novo jornalista contratado assina a conferência da mesa antes da impressão.",
+      "evento_ids": [
+        "evt_004_02"
+      ],
+      "npc_ids": [
+        "bia_gazeta"
+      ]
+    }
+  ],
+  "respostas_cartas": [],
+  "expediente": {
+    "autor_id": "olavo_viana",
+    "revisor_id": "clara_jornalista",
+    "nota_revisao": "Manchete reescrita com verbo de ação e sem alterar horários; fatos, eventos e deltas intactos."
+  }
+}

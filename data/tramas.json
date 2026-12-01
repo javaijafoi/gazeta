@@ -76,15 +76,21 @@
       "mapa_saracura"
     ],
     "eventos_chave": [
-      "evt_003_02"
+      "evt_003_02",
+      "evt_004_01"
     ],
     "etapas_concluidas": [
       {
         "edicao": 3,
         "evento_id": "evt_003_02",
         "texto": "Zumbido elétrico confirmado junto ao acesso da Várzea na mesma janela da portadora."
+      },
+      {
+        "edicao": 4,
+        "evento_id": "evt_004_01",
+        "texto": "Planta hidráulica de 1956 recuperada às 01h15 por Seu Teófilo e Marcos Relâmpago."
       }
     ],
-    "proximo_gancho": "Inspecionar a Galeria do Córrego Saracura e recuperar a planta hidráulica de 1956."
+    "proximo_gancho": "Conferir o fosso do Teatro Neblina onde desemboca o duto marcado em lápis vermelho."
   }
 }

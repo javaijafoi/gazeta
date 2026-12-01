@@ -1,0 +1,358 @@
+{
+  "bia_gazeta": {
+    "id": "bia_gazeta",
+    "nome": "Bia da Gazeta",
+    "papel": "Repórter-chefe e editora",
+    "tracos": [
+      "metódica",
+      "cética",
+      "anota tudo em código curto"
+    ],
+    "local_atual": "teatro_neblina",
+    "humor": "determinada",
+    "status": "ativo",
+    "inventario": [
+      "gravador_olimpia"
+    ],
+    "aprendizados": [],
+    "memoria": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "origem": "passado_inicial",
+        "fato_chave": "fundacao_gazeta",
+        "resumo": "Assumiu a redação da Gazeta do Bixiga com o lema de só publicar o que tiver testemunha ou registro."
+      },
+      {
+        "edicao": 1,
+        "evento_id": "evt_001_03",
+        "origem": "ouviu_de:nono_bar",
+        "fato_chave": "sinal_1089_noite1",
+        "resumo": "Anotou o relato de Seu Nono sobre as três rajadas às 23h45 em 108.9 MHz."
+      },
+      {
+        "edicao": 2,
+        "evento_id": "evt_002_02",
+        "origem": "ouviu_de:dona_carmela",
+        "fato_chave": "relato_carmela_camarim",
+        "resumo": "Ouviu de Dona Carmela que o caderno de 1978 ficou dentro do Camarim 4 trancado."
+      },
+      {
+        "edicao": 3,
+        "evento_id": "evt_003_01",
+        "origem": "presenciou",
+        "fato_chave": "caderno_1978_aberto",
+        "resumo": "Registrou em gravador a abertura do Camarim 4 e fotografou a nota sobre a Várzea."
+      }
+    ],
+    "relacoes": {
+      "seu_teofilo": "confiança técnica",
+      "nono_bar": "fonte de balcão",
+      "dra_helena": "parceira de arquivo"
+    }
+  },
+  "seu_teofilo": {
+    "id": "seu_teofilo",
+    "nome": "Seu Teófilo",
+    "papel": "Técnico de rádio e eletrônica analógica",
+    "tracos": [
+      "paciente",
+      "ouvido absoluto para ruído de rede",
+      "desconfiado de sinais digitais"
+    ],
+    "local_atual": "oficina_teofilo",
+    "humor": "concentrado",
+    "status": "ativo",
+    "inventario": [
+      "receptor_zenith",
+      "fita_k7_1984"
+    ],
+    "aprendizados": [
+      {
+        "edicao": 2,
+        "evento_id": "evt_002_01",
+        "origem": "executou",
+        "fato_chave": "codigo_1978_radio",
+        "habilidade": "Decodifica o padrão de pulsos 1-9-7-8 da transmissão pirata em 108.9 MHz"
+      }
+    ],
+    "memoria": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "origem": "passado_inicial",
+        "fato_chave": "oficio_radio",
+        "resumo": "Conserta rádios valvulados no Bixiga há 35 anos e conhece as interferências do córrego Saracura."
+      },
+      {
+        "edicao": 1,
+        "evento_id": "evt_001_02",
+        "origem": "executou",
+        "fato_chave": "recebeu_fita_k7",
+        "resumo": "Pegou a fita K7 'Ensaio 108.9' com Zeca no Sebo da Escadaria."
+      },
+      {
+        "edicao": 2,
+        "evento_id": "evt_002_01",
+        "origem": "executou",
+        "fato_chave": "codigo_1978_radio",
+        "resumo": "Confirmou que a fita de 1984 repete exatamente o mesmo código 1-9-7-8."
+      },
+      {
+        "edicao": 3,
+        "evento_id": "evt_003_02",
+        "origem": "ouviu_de:marcos_motoboy",
+        "fato_chave": "ruido_galeria_saracura",
+        "resumo": "Ouviu de Marcos o relato do zumbido na Várzea e relacionou com o pico de 108.9 MHz."
+      }
+    ],
+    "relacoes": {
+      "bia_gazeta": "aliado",
+      "zeca_sebo": "fornecedor de fitas e peças"
+    }
+  },
+  "nono_bar": {
+    "id": "nono_bar",
+    "nome": "Seu Nono",
+    "papel": "Dono do Bar do Nono",
+    "tracos": [
+      "observador",
+      "discreto",
+      "memória boa para horários"
+    ],
+    "local_atual": "redacao_gazeta",
+    "humor": "atento",
+    "status": "ativo",
+    "inventario": [
+      "caderneta_balcao"
+    ],
+    "aprendizados": [],
+    "memoria": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "origem": "passado_inicial",
+        "fato_chave": "rotina_balcao",
+        "resumo": "Mantém o rádio sintonizado baixo após as 23h enquanto fecha o caixa."
+      },
+      {
+        "edicao": 1,
+        "evento_id": "evt_001_01",
+        "origem": "presenciou",
+        "fato_chave": "sinal_1089_noite1",
+        "resumo": "Registrou às 23h45 na caderneta três rajadas curtas em 108.9 MHz."
+      }
+    ],
+    "relacoes": {
+      "bia_gazeta": "informa ocorrências da Treze de Maio",
+      "marcos_motoboy": "cliente frequente"
+    }
+  },
+  "zeca_sebo": {
+    "id": "zeca_sebo",
+    "nome": "Zeca do Sebo",
+    "papel": "Livreiro e garimpeiro de acervos",
+    "tracos": [
+      "curioso",
+      "colecionador",
+      "nunca joga recibo fora"
+    ],
+    "local_atual": "sebo_escadaria",
+    "humor": "animado",
+    "status": "ativo",
+    "inventario": [],
+    "aprendizados": [],
+    "memoria": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "origem": "passado_inicial",
+        "fato_chave": "lote_teatro_1984",
+        "resumo": "Comprou um lote de caixas antigas de um ex-cenógrafo em 2024, contendo fitas e chaves do Teatro Neblina."
+      },
+      {
+        "edicao": 1,
+        "evento_id": "evt_001_02",
+        "origem": "executou",
+        "fato_chave": "emprestou_fita_k7",
+        "resumo": "Emprestou a fita de 1984 para Seu Teófilo e anotou no talão do sebo."
+      },
+      {
+        "edicao": 2,
+        "evento_id": "evt_002_03",
+        "origem": "executou",
+        "fato_chave": "entregou_chave_camarim4",
+        "resumo": "Entregou a Chave de Latão 'Camarim 4' à Dra. Helena com recibo assinado."
+      }
+    ],
+    "relacoes": {
+      "seu_teofilo": "amigo de longa data",
+      "dra_helena": "fornece documentos raros"
+    }
+  },
+  "dona_carmela": {
+    "id": "dona_carmela",
+    "nome": "Dona Carmela",
+    "papel": "Costureira aposentada do Teatro Neblina",
+    "tracos": [
+      "lúcida",
+      "firme",
+      "guarda datas de estreias de cabeça"
+    ],
+    "local_atual": "teatro_neblina",
+    "humor": "reservada",
+    "status": "ativo",
+    "inventario": [
+      "medalhao_cantareira"
+    ],
+    "aprendizados": [],
+    "memoria": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "origem": "passado_inicial",
+        "fato_chave": "camarim_4_1978",
+        "resumo": "Trabalhou nos bastidores do Teatro Neblina em 1978 e lembra que o Camarim 4 foi lacrado após um ensaio interrompido."
+      },
+      {
+        "edicao": 2,
+        "evento_id": "evt_002_02",
+        "origem": "executou",
+        "fato_chave": "relato_carmela_camarim",
+        "resumo": "Contou a Bia que Lucas guardou o caderno de ensaios de 1978 no Camarim 4 antes de trancar a porta."
+      },
+      {
+        "edicao": 3,
+        "evento_id": "evt_003_01",
+        "origem": "presenciou",
+        "fato_chave": "caderno_1978_aberto",
+        "resumo": "Reconheceu a caligrafia de Lucas da Mesa de Luz na anotação final do caderno."
+      }
+    ],
+    "relacoes": {
+      "dra_helena": "respeito mútuo",
+      "lucas_iluminador": "conhecia o jovem iluminador nos anos 80"
+    }
+  },
+  "dra_helena": {
+    "id": "dra_helena",
+    "nome": "Dra. Helena",
+    "papel": "Historiadora urbana e curadora do restauro",
+    "tracos": [
+      "rigorosa",
+      "obstinada",
+      "cataloga tudo por número"
+    ],
+    "local_atual": "teatro_neblina",
+    "humor": "curiosa",
+    "status": "ativo",
+    "inventario": [
+      "chave_camarim_4",
+      "caderno_ensaios_1978"
+    ],
+    "aprendizados": [
+      {
+        "edicao": 3,
+        "evento_id": "evt_003_01",
+        "origem": "executou",
+        "fato_chave": "indice_camarim_4",
+        "habilidade": "Cataloga o arquivo cênico-acústico de 1978 do Teatro Neblina"
+      }
+    ],
+    "memoria": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "origem": "passado_inicial",
+        "fato_chave": "restauro_neblina",
+        "resumo": "Coordena o inventário histórico do Teatro Neblina e procura a chave original do Camarim 4."
+      },
+      {
+        "edicao": 2,
+        "evento_id": "evt_002_03",
+        "origem": "executou",
+        "fato_chave": "recebeu_chave_camarim4",
+        "resumo": "Recebeu a chave de latão numerada 4 das mãos de Zeca do Sebo."
+      },
+      {
+        "edicao": 3,
+        "evento_id": "evt_003_01",
+        "origem": "executou",
+        "fato_chave": "caderno_1978_aberto",
+        "resumo": "Abriu o Camarim 4 e encontrou o Caderno de Ensaios de 1978 citando o acesso da Várzea."
+      }
+    ],
+    "relacoes": {
+      "bia_gazeta": "colaboradora",
+      "dona_carmela": "entrevistada principal"
+    }
+  },
+  "marcos_motoboy": {
+    "id": "marcos_motoboy",
+    "nome": "Marcos Relâmpago",
+    "papel": "Entregador noturno",
+    "tracos": [
+      "rápido",
+      "conhece todos os becos",
+      "presta atenção em barulho de motor"
+    ],
+    "local_atual": "oficina_teofilo",
+    "humor": "pragmático",
+    "status": "ativo",
+    "inventario": [],
+    "aprendizados": [],
+    "memoria": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "origem": "passado_inicial",
+        "fato_chave": "rotas_noturnas",
+        "resumo": "Faz entregas entre a Bela Vista e o Bixiga das 19h às 03h."
+      },
+      {
+        "edicao": 1,
+        "evento_id": "evt_001_01",
+        "origem": "presenciou",
+        "fato_chave": "sinal_1089_noite1",
+        "resumo": "Ouviu o mesmo sinal de 108.9 MHz no bar depois da última entrega."
+      },
+      {
+        "edicao": 3,
+        "evento_id": "evt_003_02",
+        "origem": "executou",
+        "fato_chave": "ruido_galeria_saracura",
+        "resumo": "Relatou a Seu Teófilo zumbido elétrico contínuo vindo da grade do acesso da Várzea."
+      }
+    ],
+    "relacoes": {
+      "nono_bar": "toma café tarde da noite"
+    }
+  },
+  "lucas_iluminador": {
+    "id": "lucas_iluminador",
+    "nome": "Lucas da Mesa de Luz",
+    "papel": "Ex-iluminador do Teatro Neblina",
+    "tracos": [
+      "misterioso",
+      "fanático por rádio-amador",
+      "evita fotos"
+    ],
+    "local_atual": "subsolo_saracura",
+    "humor": "desconhecido",
+    "status": "sumido",
+    "inventario": [],
+    "aprendizados": [],
+    "memoria": [
+      {
+        "edicao": 0,
+        "evento_id": "passado_inicial",
+        "origem": "passado_inicial",
+        "fato_chave": "desaparecimento_1984",
+        "resumo": "Deixou o teatro após 1984 e seu paradeiro atual é desconhecido no bairro."
+      }
+    ],
+    "relacoes": {
+      "dona_carmela": "antigo colega de bastidores"
+    }
+  }
+}

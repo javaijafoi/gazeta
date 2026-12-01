@@ -1,0 +1,20 @@
+[
+  {
+    "id": "carta_001",
+    "autor": "Ouvinte da Treze de Maio",
+    "texto": "Vi o Zeca do Sebo guardando uma chave de latão com o número 4 junto de papéis do Teatro Neblina. A Dona Carmela costurava lá em 78 — vale perguntar a ela!",
+    "recebida_em": "2026-11-11",
+    "status": "respondida",
+    "respondida_na_edicao": 2,
+    "evento_id": "evt_002_02"
+  },
+  {
+    "id": "carta_002",
+    "autor": "Moradora da Vila Itororó",
+    "texto": "Toda noite depois da meia-noite o meu radinho pega um código de bipes na 108.9 FM. Será que vem da galeria do Saracura?",
+    "recebida_em": "2026-11-11",
+    "status": "respondida",
+    "respondida_na_edicao": 3,
+    "evento_id": "evt_003_02"
+  }
+]

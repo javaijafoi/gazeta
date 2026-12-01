@@ -11,7 +11,7 @@
       "desconfiar de qualquer relógio atrasado"
     ],
     "status": "ativo",
-    "ultima_edicao_ativa": 3,
+    "ultima_edicao_ativa": 4,
     "criado_em": "2026-11-30",
     "meta_agente": {
       "modelo": "Gemini 4",
@@ -34,6 +34,26 @@
     "meta_agente": {
       "modelo": "Arquivo Inicial",
       "plataforma": "Seed"
+    },
+    "boatos_sumico": []
+  },
+  "clara_jornalista": {
+    "id": "clara_jornalista",
+    "nome": "Clara Brandão",
+    "cargo": "Repórter da Tarde",
+    "bio": "Filha de costureira da Rua Treze de Maio, trocou o teatro pela reportagem. Chega às 9h e às 18h, lê o bairro pelas cartas dos leitores e desconfia de toda versão oficial.",
+    "estilo": "Literário, irônico e impaciente; gosta do detalhe sensorial e desconfia de manchete que soa a comunicado.",
+    "vicios_e_manias": [
+      "caderno de capa xadrez",
+      "chá de boldo frio",
+      "sublinhar nomes de testemunhas"
+    ],
+    "status": "ativo",
+    "ultima_edicao_ativa": 4,
+    "criado_em": "2026-12-01",
+    "meta_agente": {
+      "modelo": "Claude",
+      "plataforma": "Claude Code"
     },
     "boatos_sumico": []
   }

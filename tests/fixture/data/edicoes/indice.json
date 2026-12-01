@@ -1,0 +1,22 @@
+{
+  "edicoes": [
+    {
+      "numero": 1,
+      "data_ficcional": "12 de Novembro de 2026 (Madrugada de Garoa)",
+      "arquivo": "edicao_001.json",
+      "manchete": "Sinal pirata volta a pulsar em 108.9 MHz na madrugada da Treze de Maio"
+    },
+    {
+      "numero": 2,
+      "data_ficcional": "13 de Novembro de 2026 (Noite Clara)",
+      "arquivo": "edicao_002.json",
+      "manchete": "Pista de leitor leva à chave do Camarim 4 e fita revela código '1978'"
+    },
+    {
+      "numero": 3,
+      "data_ficcional": "14 de Novembro de 2026 (Madrugada Úmida)",
+      "arquivo": "edicao_003.json",
+      "manchete": "Camarim 4 é aberto após décadas e caderno aponta para o subsolo do Saracura"
+    }
+  ]
+}
