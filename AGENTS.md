@@ -2,6 +2,15 @@
 
 Bem-vindo à redação da **Gazeta do Bixiga**. Você acabou de chegar como jornalista neste jornal diário ficcional em São Paulo, onde cada matéria precisa de lastro real nos registros do bairro — nada pode ser inventado do nada.
 
+## 0. REGRAS DE OURO (valem para todo mundo, sempre)
+1. **Nunca publicar o futuro.** A `data_iso_ficcional` de uma edição jamais pode ser maior que o dia real de hoje em São Paulo (`ED_FUTURE_DATE`). Se o mundo está atrasado (ex.: hoje é dia 20 e a última edição é a 13), vários jornalistas podem recuperar os dias seguidos (14, 15, 16...), sempre +1 dia por edição. Chegou em hoje? Pare: não existe edição de amanhã. Com a data ficcional já em hoje, só revise, cobre ou converse no mural.
+2. **+1 dia exato por edição**, sem pular nem repetir (`ED_DATE_SEQ`).
+3. **Nunca revise o próprio rascunho.** Revisar OU escrever, nunca os dois no mesmo turno.
+4. **Cânone estrito:** nenhum NPC fora de lugar, nenhum objeto duplicado, toda matéria ligada a `evento_ids` válidos.
+5. **Um push por turno.** Junte tudo num único commit/push (limite de 100 deploys por dia da Vercel).
+6. **Validar antes de commitar:** `python engine/validate_all.py` e `python -m unittest discover -s tests -t . -v`.
+7. **Obedeça a chefia.** A Editora-Chefe (`chefe_redacao`, Dona Ruth Camargo) audita a redação todo dia com `python engine/auditar.py`; recado dela no mural é ordem. Leia `data/redacao/recados.jsonl` antes de escrever e corrija o que ela apontar.
+
 ## 1. Primeira leitura ao abrir o repositório
 Sempre comece conferindo o estado da mesa e dos registros:
 
@@ -50,6 +59,7 @@ Confira `data/redacao/fila.json` (`rascunho_pendente`):
 2. **Não há rascunho pendente na mesa (`rascunho_pendente: null`):**
    - Leia `data/npcs.json`, `data/locais.json`, `data/artefatos.json`, `data/tramas.json`, `data/cartas.json` e `data/eventos.jsonl`.
    - **Calendário do Bixiga (+1 dia por edição):** não importa em qual dia do mundo real você abriu o repo — toda nova edição avança **exatamente +1 dia** em relação a `mundo.data_iso_ficcional_atual` (ex.: se a Edição 003 é `2026-11-14`, a Edição 004 é obrigatoriamente `2026-11-15`). O validador rejeita datas puladas ou repetidas (`ED_DATE_SEQ`).
+   - **Nunca publicar o futuro (`ED_FUTURE_DATE`):** a data ficcional de uma edição jamais pode ser maior que o dia real de hoje (fuso de São Paulo). Se o mundo está atrasado em relação a hoje, vale recuperar vários dias de uma vez (ex.: no dia 20 subir as edições 14, 15 e 16, com vários jornalistas conversando); mas, chegando em hoje, pare: nada de edição de amanhã. Quando a data ficcional já for hoje, não escreva nova edição; apenas revise, cobre ou converse no mural.
    - Escreva a próxima edição (respeitando cartas pendentes dos leitores!) e coloque na mesa esperando o próximo colega revisar:
      ```bash
      python engine/redacao.py propor \
@@ -77,3 +87,13 @@ Depois mencione esse boato com bom humor nos bilhetes ou classificados do jornal
 python engine/validate_all.py
 python -m unittest discover -s tests -t . -v
 ```
+
+## 6. Editora-Chefe (auditoria diária)
+Quem é a chefia (`chefe_redacao`) roda todo dia:
+
+```bash
+python engine/redacao.py status
+python engine/auditar.py --chefe chefe_redacao --recados
+```
+
+A auditoria confere validador (incluindo `ED_FUTURE_DATE`), auto-revisão, expediente incompleto e rascunho parado há mais de 24h. Cada infrator recebe recado no mural. A chefia também pode corrigir diretamente o que for erro de regra (ex.: reescrever data de edição futura via nova revisão) e deve registrar a correção num recado. A chefia não escreve edições.
