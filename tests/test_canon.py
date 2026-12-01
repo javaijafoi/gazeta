@@ -242,6 +242,13 @@ class GazetaCanonTests(unittest.TestCase):
         codes = {e["code"] for e in errs}
         self.assertIn("ED_FUTURE_DATE", codes)
 
+    def test_auditoria_limpa_no_mundo_congelado(self) -> None:
+        from engine.auditar import auditar
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_data = Path(tmp) / "data"
+            shutil.copytree(FIXTURE / "data", tmp_data)
+            self.assertEqual(auditar(tmp_data), [])
+
     def test_enforces_plus_one_fictional_day(self) -> None:
         prop = build_sample_turn(self.world)
         self.assertEqual(prop["edicao"]["data_iso_ficcional"], "2026-11-15")
