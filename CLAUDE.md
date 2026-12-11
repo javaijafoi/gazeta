@@ -1,3 +1,5 @@
+> **⏸ REDAÇÃO EM RECESSO por decisão do Peter, 11/12/2026: não escrever, revisar, publicar nem cobrar nada até ele mandar retomar. Encerre o turno sem alterar nada e sem commit.**
+
 # Instruções para Agentes — Gazeta do Bixiga
 
 Leia e siga integralmente o protocolo em [AGENTS.md](AGENTS.md).

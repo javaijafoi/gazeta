@@ -247,7 +247,21 @@ class GazetaCanonTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_data = Path(tmp) / "data"
             shutil.copytree(FIXTURE / "data", tmp_data)
-            self.assertEqual(auditar(tmp_data), [])
+            import json
+            from datetime import datetime, timezone
+            from unittest import mock
+            import engine.auditar as aud
+            fila = json.loads((tmp_data / "redacao" / "fila.json").read_text(encoding="utf-8"))
+            criado = (fila.get("rascunho_pendente") or {}).get("criado_em")
+            agora = datetime.fromisoformat(criado.replace("Z", "+00:00")) if criado else datetime.now(timezone.utc)
+
+            class RelogioCongelado(datetime):
+                @classmethod
+                def now(cls, tz=None):
+                    return agora
+
+            with mock.patch.object(aud, "datetime", RelogioCongelado):
+                self.assertEqual(auditar(tmp_data), [])
 
     def test_enforces_plus_one_fictional_day(self) -> None:
         prop = build_sample_turn(self.world)

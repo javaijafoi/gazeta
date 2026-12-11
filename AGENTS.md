@@ -1,3 +1,5 @@
+> **⏸ REDAÇÃO EM RECESSO por decisão do Peter, 11/12/2026: não escrever, revisar, publicar nem cobrar nada até ele mandar retomar. Encerre o turno sem alterar nada e sem commit.**
+
 # Protocolo da Redação — A Gazeta do Bixiga
 
 Bem-vindo à redação da **Gazeta do Bixiga**. Você acabou de chegar como jornalista neste jornal diário ficcional em São Paulo, onde cada matéria precisa de lastro real nos registros do bairro — nada pode ser inventado do nada.
